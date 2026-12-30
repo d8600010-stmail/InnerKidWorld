@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>換個屁股，換個腦袋！昨天說要堅持，今天決定轉彎：到底是沒原則，還是終於長大了？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (TC first per non-Latin script rule, keeping Kiln voices) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead / Hero */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .catalog-code {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .tc-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.3;
+    }
+
+    h1.display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 60ch;
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) 0.45rem;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.2;
+      border-radius: var(--rounded);
+      user-select: none;
+      justify-self: end;
+    }
+
+    /* Section typography & rhythm */
+    .story-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .story-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-column {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .prose-column p {
+      margin: 0;
+    }
+
+    .prose-emphasis {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Washi spine panels */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0;
+    }
+
+    .washi-card .card-kicker--code {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-card .note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Interactive Section 1: A-Chang Crossroads Stepper */
+    .crossroads-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .stage-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .stage-btn .stage-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      opacity: 0.85;
+    }
+
+    .stage-dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .dialogue-pane {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .dialogue-speaker--friend {
+      color: var(--tertiary);
+    }
+
+    .dialogue-quote {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .stage-insight {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-insight-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Comparison strip: Childhood script vs Growth truth */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section II: Psychology Cards & Simulator */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .simulator-shell {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-header label {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .slider-value {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .slider-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .viz-panel {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .viz-container {
+      width: 100%;
+      min-height: 230px;
+    }
+
+    .sim-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    .sim-metric {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .sim-metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .sim-metric-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+
+    .sim-verdict {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .sim-verdict--trap {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Loss Aversion Curve Panel */
+    .prospect-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .prospect-svg-wrap {
+      width: 100%;
+      min-height: 240px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    /* Section III: Flexibility & Value Sorter */
+    .sorter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sorter-item {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .sorter-item:hover {
+      background: var(--surface-container);
+    }
+
+    .sorter-item[data-kind="value"] {
+      border-left: var(--rule-moss-left);
+    }
+
+    .sorter-item[data-kind="vehicle"] {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .sorter-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .sorter-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .sorter-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .sorter-item[data-kind="value"] .sorter-badge {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .sorter-item[data-kind="vehicle"] .sorter-badge {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .sorter-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Section IV: Time Journey & Gratitude */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .timeline-node {
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .timeline-age {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .quote-monograph {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quote-monograph blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .quote-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Section V: Three Turning-Point Questions (Stateful Interactive Reflection) */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .reflection-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .text-area {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .question-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .radio-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .reflection-summary-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .summary-status {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .summary-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .status-feedback {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Closing & References Table */
+    .closing-banner {
+      background: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .ref-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .ref-table tbody td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .ref-doi {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      word-break: break-word;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container & Responsive rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .stage-dialogue-grid { grid-template-columns: 1fr; }
+      .sim-metrics-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .sim-layout { grid-template-columns: 1fr; }
+      .prospect-grid { grid-template-columns: 1fr; }
+      .reflection-grid { grid-template-columns: 1fr; }
+      .timeline-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.1em;
+      }
+      .stage-dialogue-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <div class="kicker-row">
+          <span class="catalog-code">ESSAY NO. 01 · DECISION PSYCHOLOGY</span>
+          <span class="tc-tag">人生選擇與自我校準</span>
+        </div>
+        <h1 class="display">換個屁股，換個腦袋！</h1>
+        <p class="subhead-moss">昨天說要堅持，今天決定轉彎：到底是沒原則，還是終於長大了？</p>
+      </div>
+      <aside class="seal-stamp" aria-label="人生轉彎誌">人生轉彎誌</aside>
+    </header>
+
+    <!-- OPENING STORY & SECTION I -->
+    <section class="story-section reveal" aria-labelledby="sec-1-title">
+      <div class="section-header">
+        <span class="section-index">01 · PROLOGUE &amp; CONDITIONING</span>
+        <h2 id="sec-1-title" class="section-title">如果原本的答案就錯了，為什麼還要堅持？</h2>
+      </div>
+
+      <div class="crossroads-box card-wrapper">
+        <div class="preset-row">
+          <span class="preset-label">點選阿昌的人生階段，看他如何從「被質疑沒原則」走向清醒：</span>
+        </div>
+        <div class="stage-tabs" role="tablist" aria-label="阿昌的轉彎階段">
+          <button type="button" class="stage-btn" role="tab" aria-selected="true" id="tab-stage-0" onclick="selectStage(0)">
+            <span class="stage-num">01</span>
+            <span>宣布開咖啡廳</span>
+          </button>
+          <button type="button" class="stage-btn" role="tab" aria-selected="false" id="tab-stage-1" onclick="selectStage(1)">
+            <span class="stage-num">02</span>
+            <span>三個月後改學烘焙</span>
+          </button>
+          <button type="button" class="stage-btn" role="tab" aria-selected="false" id="tab-stage-2" onclick="selectStage(2)">
+            <span class="stage-num">03</span>
+            <span>開始研究退休生活</span>
+          </button>
+        </div>
+
+        <div class="stage-dialogue-grid">
+          <div class="dialogue-pane">
+            <span class="dialogue-speaker">阿昌說</span>
+            <p id="stage-achang-quote" class="dialogue-quote">「我要創業！開咖啡廳！」</p>
+          </div>
+          <div class="dialogue-pane">
+            <span class="dialogue-speaker dialogue-speaker--friend">朋友的反應</span>
+            <p id="stage-friend-quote" class="dialogue-quote">「做什麼？」朋友起初看著他滿懷熱血地立下宣言。</p>
+          </div>
+        </div>
+
+        <div class="stage-insight">
+          <span class="stage-insight-label">背後真正的轉念點</span>
+          <p id="stage-insight-text" style="margin: 0; color: var(--on-surface-variant);">立下目標的那一刻總是令人振奮，但我們往往是在想像「喝咖啡的浪漫」，尚未看見背後的真實日常。</p>
+        </div>
+      </div>
+
+      <div class="prose-column">
+        <h3 class="sub-title">一、我們從小被教導：堅持才是美德</h3>
+        <p>「選了就不要後悔。」「堅持到底才會成功。」「半途而廢的人不會有出息。」久而久之，我們把「不改變」當成可靠，把「改變想法」當成不成熟。</p>
+        <p>可是，昨天適合的工作，今天可能正在消耗你的健康；三十歲想要的生活，五十歲未必還想要。難道我們不能更新嗎？</p>
+        <p class="prose-emphasis">阿昌慢慢發現，真正值得思考的，不是自己有沒有改變，而是「改變的理由」。</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="washi-card washi-card--cinnabar">
+          <span class="card-kicker">從小的社會腳本</span>
+          <div class="value">把不改變當成可靠</div>
+          <p class="note">害怕被貼上「變心比翻書還快」、「沒原則」的標籤，於是拿過去的承諾限制現在的自己。</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="card-kicker">成熟後的自我校準</span>
+          <div class="value">問清楚改變的理由</div>
+          <p class="note">生活階段與自身狀態會改變。當新資訊證明原本的假設不適合自己，更新選擇才是對人生負責。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION II: PSYCHOLOGY & INTERACTIVE SIMULATOR -->
+    <section class="story-section reveal" aria-labelledby="sec-2-title">
+      <div class="section-header">
+        <span class="section-index">02 · BEHAVIORAL PSYCHOLOGY</span>
+        <h2 id="sec-2-title" class="section-title">有時候，堅持不是深情，只是捨不得</h2>
+      </div>
+
+      <div class="prose-column">
+        <p>心理學有個概念叫「沉沒成本謬誤」（Sunk Cost Fallacy）。已經花掉、無法收回的時間、金錢與心力，不應該成為繼續投入的唯一理由。</p>
+        <p>例如，一部電影難看到讓你想睡覺，卻因為買了票，硬是坐到散場。這不是堅持，是不甘心。而當我們為了證明當初的決定沒錯，反而不斷追加投入，就可能出現「承諾升高」（Escalation of Commitment）。</p>
+        <p>再加上「損失趨避」（Loss Aversion）：失去某樣東西帶來的心理痛苦，往往比得到同等好處的快樂更強烈。於是，我們寧願留在不快樂的關係、不適合的工作，也不願承認自己需要轉彎。</p>
+      </div>
+
+      <div class="concept-grid">
+        <div class="washi-card">
+          <span class="card-kicker card-kicker--code">SUNK COST · 沉沒成本</span>
+          <div class="value">已經回不來的過去</div>
+          <p class="note">過去花掉的時間、金錢與心力，無論現在選擇留下或轉彎，都已經無法收回。</p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="card-kicker card-kicker--code">FUTURE COST · 未來成本</span>
+          <div class="value">繼續走要付出的代價</div>
+          <p class="note">如果硬撐下去，未來每天還要耗損的健康、情緒、睡眠與時間。</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="card-kicker card-kicker--code">OPPORTUNITY COST · 機會成本</span>
+          <div class="value">因此錯過的其他可能</div>
+          <p class="note">因為留在原地，而不得不放棄的其他人生道路、快樂與成長空間。</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE COST BALANCE SIMULATOR -->
+      <div class="simulator-shell card-wrapper">
+        <div>
+          <h3 class="sub-title">決策天秤模擬器：拿掉「過去」之後，這條路還值得走嗎？</h3>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            真正該比較的，是「繼續之後的預期收益」與「未來成本＋機會成本」，而不是已經回不來的過去。試著切換情境或調整滑桿，看看兩種視角算出的結果差多少。
+          </p>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">載入書中情境：</span>
+          <button type="button" class="btn-secondary is-active" id="preset-movie" onclick="loadSimPreset('movie')">難看的電影</button>
+          <button type="button" class="btn-secondary" id="preset-cafe" onclick="loadSimPreset('cafe')">凌晨四點的咖啡廳</button>
+          <button type="button" class="btn-secondary" id="preset-job" onclick="loadSimPreset('job')">消耗健康的工作</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="controls-stack">
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-sunk">已投入的沉沒成本（時間 / 金錢 / 面子）</label>
+                <span class="slider-value" id="val-sunk">70</span>
+              </div>
+              <input type="range" id="slider-sunk" min="0" max="100" step="5" value="70" oninput="onSimSliderChange()">
+              <span class="slider-hint">理性決策時，此項權重應為 0；但直覺往往會把它算進虧損裡。</span>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-aversion">損失趨避倍率（失去的痛苦強度）</label>
+                <span class="slider-value" id="val-aversion">2.0×</span>
+              </div>
+              <input type="range" id="slider-aversion" min="1.0" max="2.5" step="0.1" value="2.0" oninput="onSimSliderChange()">
+              <span class="slider-hint">行為科學研究指出，失去帶來的心理痛感約為同等獲利的 2 倍。</span>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-benefit">繼續下去的預期收益（真正的快樂與成長）</label>
+                <span class="slider-value" id="val-benefit">25</span>
+              </div>
+              <input type="range" id="slider-benefit" min="0" max="100" step="5" value="25" oninput="onSimSliderChange()">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-future">繼續下去的未來成本（後續心力與健康損耗）</label>
+                <span class="slider-value" id="val-future">45</span>
+              </div>
+              <input type="range" id="slider-future" min="0" max="100" step="5" value="45" oninput="onSimSliderChange()">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="slider-opp">放棄其他可能性的機會成本</label>
+                <span class="slider-value" id="val-opp">40</span>
+              </div>
+              <input type="range" id="slider-opp" min="0" max="100" step="5" value="40" oninput="onSimSliderChange()">
+            </div>
+          </div>
+
+          <div class="viz-panel">
+            <div class="viz-container" id="sim-svg-container" aria-live="polite">
+              <svg id="sim-svg" viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="決策天秤對比圖"></svg>
+            </div>
+
+            <div class="sim-metrics-row">
+              <div class="sim-metric">
+                <span class="sim-metric-label">心理不甘心拉力（含沉沒成本）</span>
+                <span class="sim-metric-num" id="out-trap-score" style="color: var(--tertiary);">140</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-metric-label">未來淨價值（收益 − 未來與機會成本）</span>
+                <span class="sim-metric-num" id="out-future-net" style="color: var(--secondary);">-60</span>
+              </div>
+            </div>
+
+            <div id="sim-verdict" class="sim-verdict sim-verdict--trap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROSPECT THEORY VISUAL EXPLANATION -->
+      <div class="prospect-grid">
+        <div class="prospect-svg-wrap">
+          <svg viewBox="0 0 420 230" width="100%" height="230" role="img" aria-label="損失趨避心理價值曲線示意圖">
+            <!-- Gridlines -->
+            <line x1="40" y1="115" x2="395" y2="115" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="215" y1="20" x2="215" y2="210" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="40" y1="65" x2="395" y2="65" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="40" y1="165" x2="395" y2="165" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Gain curve (+X) gentle slope -->
+            <path d="M 215 115 Q 275 82 375 72" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+            <!-- Loss curve (-X) steep slope -->
+            <path d="M 215 115 Q 160 175 65 202" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+
+            <!-- Symmetric comparison markers at +X and -X -->
+            <circle cx="315" cy="80" r="4.5" fill="var(--data-1)"/>
+            <line x1="315" y1="115" x2="315" y2="80" stroke="var(--data-1)" stroke-width="1" stroke-dasharray="2 2"/>
+            <circle cx="115" cy="184" r="4.5" fill="var(--data-2)"/>
+            <line x1="115" y1="115" x2="115" y2="184" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="2 2"/>
+
+            <!-- Labels -->
+            <text x="223" y="30" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">心理快樂 (+)</text>
+            <text x="223" y="205" font-size="11" fill="var(--tertiary)" font-family="var(--font-body)">心理痛苦 (−)</text>
+            <text x="330" y="131" font-size="11" fill="var(--secondary)" font-family="var(--font-body)">獲得 +X</text>
+            <text x="72" y="108" font-size="11" fill="var(--tertiary)" font-family="var(--font-body)">失去 −X</text>
+            <text x="282" y="68" font-size="11" font-weight="600" fill="var(--secondary)" font-family="var(--font-body)">快樂較溫和</text>
+            <text x="58" y="198" font-size="11" font-weight="600" fill="var(--tertiary)" font-family="var(--font-body)">痛苦更劇烈</text>
+          </svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <span class="catalog-code">PROSPECT THEORY · KAHNEMAN &amp; TVERSKY (1979)</span>
+          <h3 class="sub-title">為什麼放手這麼痛？</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            展望理論揭示了人類心理的不對稱：承認「這段時間白費了」所造成的損失感，在內心放大的痛苦遠比去開啟一段更適合的新生活還要深刻。因此我們寧願留在原處忍受日常消耗，也不敢面對轉彎當下的痛。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: COGNITIVE & PSYCHOLOGICAL FLEXIBILITY -->
+    <section class="story-section reveal" aria-labelledby="sec-3-title">
+      <div class="section-header">
+        <span class="section-index">03 · FLEXIBILITY AS STRENGTH</span>
+        <h2 id="sec-3-title" class="section-title">改變想法，其實是一種能力</h2>
+      </div>
+
+      <div class="prose-column">
+        <p>阿昌開始練習「認知彈性」（Cognitive Flexibility）：願意重新檢視假設、接納新資訊，必要時改變策略。</p>
+        <p>心理學也重視「心理彈性」（Psychological Flexibility）：環境改變時，能調整行動，卻不忘記自己真正重視的價值。這不是遇到困難就逃跑，而是分辨：我堅持的是重要的價值，還是別人眼中的面子？</p>
+        <p class="prose-emphasis">值得堅持的，是愛、責任、健康、尊嚴與人生方向；不一定是當初選定的職業、關係或夢想。</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="washi-card">
+          <span class="card-kicker card-kicker--code">COGNITIVE FLEXIBILITY</span>
+          <div class="value">認知彈性</div>
+          <p class="note">承認「凌晨四點烤麵包不是我要的生活」，願意推翻最初假設、吸收真實體驗後修正策略。</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="card-kicker card-kicker--code">PSYCHOLOGICAL FLEXIBILITY</span>
+          <div class="value">心理彈性</div>
+          <p class="note">外在做法與路徑可以調整，但內心真正重視的價值（健康、愛、尊嚴）始終沒有動搖。</p>
+        </div>
+      </div>
+
+      <div>
+        <div style="margin-bottom: var(--space-md);">
+          <h3 class="sub-title">分辨練習：點擊下方卡片，切換檢視「核心價值」與「階段性選擇」</h3>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            很多時候我們以為自己在堅守原則，其實只是抱緊了一件不再合身的外衣。點選任何一張卡片，重新確認它在你生命中的定位。
+          </p>
+        </div>
+        <div class="sorter-grid" id="sorter-grid">
+          <button type="button" class="sorter-item" data-kind="value" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">身心健康與尊嚴</span>
+              <span class="sorter-badge">核心價值 · 值得堅守</span>
+            </div>
+            <p class="sorter-desc">當一份工作開始長期消耗你的健康與自我價值感時，轉彎正是為了守住這個核心。</p>
+          </button>
+          <button type="button" class="sorter-item" data-kind="vehicle" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">當初選定的特定職業</span>
+              <span class="sorter-badge">階段載體 · 可以轉彎</span>
+            </div>
+            <p class="sorter-desc">職業只是實踐生活與價值的工具。發現不適合後更換跑道，不是背叛自己。</p>
+          </button>
+          <button type="button" class="sorter-item" data-kind="value" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">對家人的愛與責任</span>
+              <span class="sorter-badge">核心價值 · 值得堅守</span>
+            </div>
+            <p class="sorter-desc">三十歲曾為了夢想犧牲陪伴；現在選擇更有彈性的路，往往是為了把時間還給重視的人。</p>
+          </button>
+          <button type="button" class="sorter-item" data-kind="vehicle" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">別人眼中的面子</span>
+              <span class="sorter-badge">外部包袱 · 可以放下</span>
+            </div>
+            <p class="sorter-desc">「怕朋友笑我變心比翻書還快」，不是你的內在價值，只是別人目光的壓力。</p>
+          </button>
+          <button type="button" class="sorter-item" data-kind="value" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">真實的人生方向</span>
+              <span class="sorter-badge">核心價值 · 值得堅守</span>
+            </div>
+            <p class="sorter-desc">方向會隨著年齡與歷練變得更清晰——知道自己想過怎樣的日常，才是最珍貴的原則。</p>
+          </button>
+          <button type="button" class="sorter-item" data-kind="vehicle" onclick="toggleSorterItem(this)">
+            <div class="sorter-item-top">
+              <span class="sorter-title">三十歲時許下的舊夢想</span>
+              <span class="sorter-badge">階段載體 · 可以感謝後放下</span>
+            </div>
+            <p class="sorter-desc">它陪你走過一段勇敢的歲月，任務完成了，不代表五十歲的你還得繼續為它受苦。</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: THANKING YOUR YOUNGER SELF -->
+    <section class="story-section reveal" aria-labelledby="sec-4-title">
+      <div class="section-header">
+        <span class="section-index">04 · GOAL DISENGAGEMENT &amp; GRATITUDE</span>
+        <h2 id="sec-4-title" class="section-title">最感人的轉彎，是學會感謝年輕的自己</h2>
+      </div>
+
+      <div class="prose-column">
+        <p>有一天，阿昌想起三十歲的自己。那時候，他曾經為了一個夢想，省吃儉用、熬夜努力，甚至犧牲許多陪伴家人的時間。</p>
+        <p>如今，他想走另一條路。他突然有點難過，彷彿放棄夢想，就等於否定過去的自己。但後來他想通了——原來，一個夢想即使沒有完成，也不代表它沒有價值。</p>
+      </div>
+
+      <div class="quote-monograph">
+        <blockquote>
+          「謝謝30歲的我，曾經那麼勇敢地追逐那個夢。<br>
+          那個夢沒有白費，它陪我走過了一段精彩的人生。<br>
+          只是現在的我，想往另一個方向走了。」
+        </blockquote>
+        <span class="quote-caption">Wrosch et al. (2003) 目標調適研究指出：適時放下無法達成或不再適合的目標並重新投入新方向，能顯著提升心理福祉。</span>
+      </div>
+
+      <div class="timeline-strip">
+        <div class="timeline-node">
+          <span class="timeline-age">AGE 30 · 追逐期</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">勇敢投入與試錯</strong>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">省吃儉用、熬夜打拚。每一份投入都讓你更認識世界的模樣與自己的喜好。</p>
+        </div>
+        <div class="timeline-node">
+          <span class="timeline-age">TURNING POINT · 覺察期</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">承認人生需要更新</strong>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">困難不等於不值得，放棄也不一定比較聰明；但別讓過去的決定綁架未來的人生。</p>
+        </div>
+        <div class="timeline-node">
+          <span class="timeline-age">AGE 50 · 重新出發</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.0625rem;">尊重現在的自己</strong>
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">感謝三十歲的勇氣，卻不必強求五十歲的自己繼續為同一個夢受苦。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: INTERACTIVE 3 QUESTIONS WORKSPACE (STATEFUL) -->
+    <section class="story-section reveal" aria-labelledby="sec-5-title">
+      <div class="section-header">
+        <span class="section-index">05 · PERSONAL COMPASS</span>
+        <h2 id="sec-5-title" class="section-title">下次想轉彎之前，問自己這三個問題</h2>
+      </div>
+
+      <div class="prose-column">
+        <p>如果你心中也有一件堅持了很久、卻隱約覺得哪裡不對勁的事，不妨在這裡為自己做一次誠實的檢視。這份筆記會自動保存在你的筆記本狀態中，方便隨時回來重讀或調整。</p>
+      </div>
+
+      <div class="reflection-grid">
+        <div class="reflection-form">
+          <div class="field-block">
+            <label for="topic-input" class="field-label">我現在正在猶豫「該堅持還是轉彎」的事</label>
+            <input type="text" id="topic-input" class="text-input" value="一份做得很久、卻越來越消耗健康的工作" oninput="updateReflectionState()">
+            <div class="preset-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8125rem;" onclick="setReflectionTopic('一份做得很久、卻越來越消耗健康的工作')">消耗健康的工作</button>
+              <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8125rem;" onclick="setReflectionTopic('年輕時定下但現在不再心動的夢想')">十年前的舊夢想</button>
+              <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem; font-size: 0.8125rem;" onclick="setReflectionTopic('一段讓彼此都不快樂的關係')">不快樂的關係</button>
+            </div>
+          </div>
+
+          <!-- Question 1 -->
+          <div class="question-card">
+            <p class="question-title">1. 如果今天重新開始，我還會做同樣的選擇嗎？</p>
+            <div class="radio-options" role="group" aria-label="問題一選項">
+              <button type="button" class="choice-btn" data-q="q1" data-val="yes" aria-pressed="false" onclick="setAnswer('q1', 'yes')">會，重新選一次我還是想走這條路</button>
+              <button type="button" class="choice-btn" data-q="q1" data-val="unsure" aria-pressed="false" onclick="setAnswer('q1', 'unsure')">很猶豫，現在看來優缺點參半</button>
+              <button type="button" class="choice-btn" data-q="q1" data-val="no" aria-pressed="true" onclick="setAnswer('q1', 'no')">不會，如果回到原點我不會再選它</button>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="question-card">
+            <p class="question-title">2. 我現在繼續堅持，是因為未來仍然值得，還是因為過去已經付出太多？</p>
+            <div class="radio-options" role="group" aria-label="問題二選項">
+              <button type="button" class="choice-btn" data-q="q2" data-val="future" aria-pressed="false" onclick="setAnswer('q2', 'future')">因為未來依然值得我去期待與投入</button>
+              <button type="button" class="choice-btn" data-q="q2" data-val="mixed" aria-pressed="false" onclick="setAnswer('q2', 'mixed')">一半期待未來，一半捨不得過去</button>
+              <button type="button" class="choice-btn" data-q="q2" data-val="sunk" aria-pressed="true" onclick="setAnswer('q2', 'sunk')">老實說，主要是因為已經付出太多、不甘心放手</button>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="field-block">
+            <label for="goal-input" class="field-label">3. 如果我放下這件事，能把時間與精力留給什麼更重要的人生目標？</label>
+            <textarea id="goal-input" class="text-area" oninput="updateReflectionState()">把睡眠與身體健康找回來，多陪陪家人，重新學習真正讓自己感到平靜的事。</textarea>
+          </div>
+
+          <div class="field-block">
+            <label for="gratitude-input" class="field-label">寫給過去那個努力過的自己的一句話</label>
+            <input type="text" id="gratitude-input" class="text-input" value="謝謝曾經那麼勇敢撐過來的自己，這段路沒有白費。" oninput="updateReflectionState()">
+          </div>
+        </div>
+
+        <!-- LIVE REFLECTION CARD -->
+        <aside class="reflection-summary-card" aria-live="polite">
+          <span class="catalog-code">DECISION CARD · 個人抉擇卡</span>
+          <div id="summary-topic" style="font-weight: 600; color: var(--on-surface);">一份做得很久、卻越來越消耗健康的工作</div>
+          <div id="summary-status" class="summary-status">這或許是一個值得溫柔轉彎的時刻</div>
+          <p id="summary-advice" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.65;">
+            當「重來一次不會再選」且「留下多半出於不甘心」時，你面對的已經不是原則問題，而是沉沒成本的引力。轉彎不是否定過去，而是把未來留給更重要的人與目標。
+          </p>
+          <div style="border-top: var(--rule-linen); padding-top: var(--space-md);">
+            <span class="summary-meta">放下後想留給更重要的目標</span>
+            <p id="summary-goal" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface);">把睡眠與身體健康找回來，多陪陪家人，重新學習真正讓自己感到平靜的事。</p>
+          </div>
+          <div style="border-top: var(--rule-linen); padding-top: var(--space-md);">
+            <span class="summary-meta">給過去自己的致謝</span>
+            <p id="summary-gratitude" style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1rem; color: var(--secondary);">「謝謝曾經那麼勇敢撐過來的自己，這段路沒有白費。」</p>
+          </div>
+          <div class="summary-actions">
+            <button type="button" class="btn-primary" onclick="exportReflectionNote()">匯出筆記 (.txt)</button>
+            <button type="button" class="btn-secondary" id="reset-btn" onclick="handleResetReflection(this)">重設欄位</button>
+          </div>
+          <div id="save-status-msg" class="status-feedback"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CLOSING & BIBLIOGRAPHY -->
+    <section class="story-section reveal" aria-labelledby="sec-6-title">
+      <div class="closing-banner">
+        <span class="catalog-code">CLOSING · 寫給曾經努力過的你</span>
+        <p style="margin: 0; font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; line-height: 1.6;">
+          你可以感謝30歲的自己，曾經那麼努力追逐夢想；但你不必要求50歲的自己，繼續為同一個夢受苦。
+        </p>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          改變想法，不一定代表你背叛了過去的自己；有時候，是你終於開始尊重現在的自己。人生最珍貴的原則，不是永遠不轉彎，而是知道自己為什麼出發，也有勇氣重新選擇目的地。
+        </p>
+      </div>
+
+      <div class="section-header" style="margin-top: var(--space-md);">
+        <span class="section-index">REFERENCES · 延伸閱讀與心理學研究</span>
+        <h2 id="sec-6-title" class="section-title" style="font-size: var(--subhead-size);">支撐本文觀點的五篇行為科學文獻</h2>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width: 12%;">年份</th>
+              <th style="width: 32%;">研究主題與核心概念</th>
+              <th style="width: 56%;">作者、期刊出處與文獻識別碼</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1979</td>
+              <td>展望理論與損失趨避</td>
+              <td>Kahneman D, Tversky A. <em>Prospect Theory: An Analysis of Decision under Risk.</em> Econometrica, 47(2), 263–291.<br><span class="ref-doi">doi: 10.2307/1914185</span></td>
+            </tr>
+            <tr>
+              <td>1985</td>
+              <td>沉沒成本的心理機制</td>
+              <td>Arkes HR, Blumer C. <em>The Psychology of Sunk Cost.</em> Organizational Behavior and Human Decision Processes, 35(1), 124–140.<br><span class="ref-doi">doi: 10.1016/0749-5978(85)90049-4</span></td>
+            </tr>
+            <tr>
+              <td>1976</td>
+              <td>承諾升高現象</td>
+              <td>Staw BM. <em>Knee-deep in the Big Muddy: A Study of Escalating Commitment to a Chosen Course of Action.</em> Organizational Behavior and Human Performance, 16(1), 27–44.<br><span class="ref-doi">doi: 10.1016/0030-5073(76)90005-2</span></td>
+            </tr>
+            <tr>
+              <td>2010</td>
+              <td>心理彈性與身心健康</td>
+              <td>Kashdan TB, Rottenberg J. <em>Psychological Flexibility as a Fundamental Aspect of Health.</em> Clinical Psychology Review, 30(7), 865–878.<br><span class="ref-doi">doi: 10.1016/j.cpr.2010.03.001</span></td>
+            </tr>
+            <tr>
+              <td>2003</td>
+              <td>目標放下、重啟與幸福感</td>
+              <td>Wrosch C, Scheier MF, Miller GE, et al. <em>Adaptive Self-Regulation of Unattainable Goals: Goal Disengagement, Goal Reengagement, and Subjective Well-Being.</em> Personality and Social Psychology Bulletin, 29(12), 1494–1508.<br><span class="ref-doi">doi: 10.1177/0146167203256921</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ACHANG_STAGES = [
+      {
+        achang: `「我要創業！開咖啡廳！」`,
+        friend: `「做什麼？」朋友看著他興致勃勃地描繪夢想藍圖。`,
+        insight: `三十歲或剛動念頭時，我們容易愛上一個夢想最浪漫的切面；還沒真正觸碰到每日執行的細節。`
+      },
+      {
+        achang: `「我決定不開了，我要去學烘焙。」……「我去研究才發現，我喜歡的是喝咖啡，不是每天凌晨四點起床烤麵包。」`,
+        friend: `朋友傻眼：「不是說好要開咖啡廳？」`,
+        insight: `這是「認知彈性」的第一步：收集真實資訊後，勇敢推翻原本不切實際的假設，區分「喜歡享受」與「願意承受的代價」。`
+      },
+      {
+        achang: `「可是，如果原本的答案就錯了，為什麼還要堅持？」`,
+        friend: `朋友終於忍不住：「你變心比翻書還快！做人要有原則好不好？」——聽完阿昌的反問，朋友一時不知道該回答什麼。`,
+        insight: `原則不是死守錯誤的答案，而是忠於自己此刻真實的人生需求。當答案已經錯了，停下來重新導航才是成熟。`
+      }
+    ];
+
+    const SIM_PRESETS = {
+      movie: { sunk: 70, aversion: 2.0, benefit: 25, future: 45, opp: 40 },
+      cafe: { sunk: 60, aversion: 1.9, benefit: 35, future: 65, opp: 55 },
+      job: { sunk: 85, aversion: 2.2, benefit: 30, future: 75, opp: 65 }
+    };
+
+    const SINK_STATE = {
+      q1: 'no',
+      q2: 'sunk',
+      topic: `一份做得很久、卻越來越消耗健康的工作`,
+      goal: `把睡眠與身體健康找回來，多陪陪家人，重新學習真正讓自己感到平靜的事。`,
+      gratitude: `謝謝曾經那麼勇敢撐過來的自己，這段路沒有白費。`
+    };
+
+    function selectStage(index) {
+      const data = ACHANG_STAGES[index];
+      if (!data) return;
+
+      for (let i = 0; i < ACHANG_STAGES.length; i++) {
+        const btn = document.getElementById(`tab-stage-${i}`);
+        if (btn) btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      }
+
+      const achangEl = document.getElementById('stage-achang-quote');
+      const friendEl = document.getElementById('stage-friend-quote');
+      const insightEl = document.getElementById('stage-insight-text');
+      if (achangEl) achangEl.textContent = data.achang;
+      if (friendEl) friendEl.textContent = data.friend;
+      if (insightEl) insightEl.textContent = data.insight;
+    }
+
+    function loadSimPreset(key) {
+      const p = SIM_PRESETS[key];
+      if (!p) return;
+
+      const keys = ['movie', 'cafe', 'job'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`preset-${keys[i]}`);
+        if (btn) btn.classList.toggle('is-active', keys[i] === key);
+      }
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('slider-sunk', p.sunk);
+      setVal('slider-aversion', p.aversion);
+      setVal('slider-benefit', p.benefit);
+      setVal('slider-future', p.future);
+      setVal('slider-opp', p.opp);
+
+      renderSimulator();
+    }
+
+    function onSimSliderChange() {
+      const keys = ['movie', 'cafe', 'job'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`preset-${keys[i]}`);
+        if (btn) btn.classList.remove('is-active');
+      }
+      renderSimulator();
+    }
+
+    function renderSimulator() {
+      const getNum = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? parseFloat(el.value) : fallback;
+      };
+
+      const sunk = getNum('slider-sunk', 70);
+      const aversion = getNum('slider-aversion', 2.0);
+      const benefit = getNum('slider-benefit', 25);
+      const future = getNum('slider-future', 45);
+      const opp = getNum('slider-opp', 40);
+
+      const setTxt = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setTxt('val-sunk', `${Math.round(sunk)}`);
+      setTxt('val-aversion', `${aversion.toFixed(1)}×`);
+      setTxt('val-benefit', `${Math.round(benefit)}`);
+      setTxt('val-future', `${Math.round(future)}`);
+      setTxt('val-opp', `${Math.round(opp)}`);
+
+      const trapPull = Math.round(sunk * aversion);
+      const totalFutureCost = Math.round(future + opp);
+      const futureNet = Math.round(benefit - totalFutureCost);
+
+      setTxt('out-trap-score', `${trapPull}`);
+      setTxt('out-future-net', `${futureNet >= 0 ? '+' : ''}${futureNet}`);
+
+      const netEl = document.getElementById('out-future-net');
+      if (netEl) {
+        netEl.style.color = futureNet >= 0 ? 'var(--secondary)' : 'var(--tertiary)';
+      }
+
+      const verdictEl = document.getElementById('sim-verdict');
+      if (verdictEl) {
+        if (futureNet < 0 && trapPull >= 80) {
+          verdictEl.className = 'sim-verdict sim-verdict--trap';
+          verdictEl.textContent = `警訊：未來的淨收益其實是負值（${futureNet}），繼續走下去只會持續耗損；但高達 ${trapPull} 的「不甘心拉力」正把你留在原地。這正是典型的沉沒成本謬誤。`;
+        } else if (futureNet < 0) {
+          verdictEl.className = 'sim-verdict sim-verdict--trap';
+          verdictEl.textContent = `理性視角顯示未來代價（${totalFutureCost}）大於預期收穫（${Math.round(benefit)}）。拿掉過去的包袱後，也許是時候尋找更適合的替代方向。`;
+        } else {
+          verdictEl.className = 'sim-verdict';
+          verdictEl.textContent = `在排除過去沉沒成本的情況下，這條路的未來預期收益（${Math.round(benefit)}）仍然大於後續代價（${totalFutureCost}）。選擇留下，是因為未來真正值得。`;
+        }
+      }
+
+      const svg = document.getElementById('sim-svg');
+      if (!svg) return;
+
+      const maxScale = Math.max(250, trapPull, totalFutureCost, benefit, 100);
+      const barMaxW = 240;
+      const toW = (v) => Math.max(4, Math.round((v / maxScale) * barMaxW));
+
+      const wTrap = toW(trapPull);
+      const wBenefit = toW(benefit);
+      const wFuture = toW(future);
+      const wOpp = toW(opp);
+
+      svg.innerHTML = `
+        <text x="8" y="24" font-size="11" font-weight="600" fill="var(--on-surface)" font-family="var(--font-body)">視角 A｜大腦被過去綁架（不甘心拉力）</text>
+        <rect x="8" y="34" width="${wTrap}" height="24" fill="var(--data-2)" rx="2"/>
+        <text x="${16 + wTrap}" y="51" font-size="11" font-weight="600" fill="var(--tertiary)" font-family="var(--font-label)">${trapPull}（沉沒 × 趨避）</text>
+
+        <line x1="8" y1="78" x2="452" y2="78" stroke="var(--outline-variant)" stroke-width="1"/>
+
+        <text x="8" y="102" font-size="11" font-weight="600" fill="var(--on-surface)" font-family="var(--font-body)">視角 B｜清醒的未來比較（沉沒成本 = 0）</text>
+
+        <text x="8" y="128" font-size="11" fill="var(--secondary)" font-family="var(--font-body)">預期收益</text>
+        <rect x="92" y="114" width="${wBenefit}" height="20" fill="var(--data-1)" rx="2"/>
+        <text x="${100 + wBenefit}" y="128" font-size="11" fill="var(--secondary)" font-family="var(--font-label)">+${Math.round(benefit)}</text>
+
+        <text x="8" y="164" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">未來＋機會</text>
+        <rect x="92" y="150" width="${wFuture}" height="20" fill="var(--data-3)" rx="2"/>
+        <rect x="${92 + wFuture}" y="150" width="${wOpp}" height="20" fill="var(--data-4)" rx="2"/>
+        <text x="${100 + wFuture + wOpp}" y="164" font-size="11" fill="var(--on-surface)" font-family="var(--font-label)">−${totalFutureCost}</text>
+
+        <rect x="92" y="186" width="12" height="10" fill="var(--data-3)" rx="1"/>
+        <text x="109" y="195" font-size="10.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">未來成本 (${Math.round(future)})</text>
+        <rect x="215" y="186" width="12" height="10" fill="var(--data-4)" rx="1"/>
+        <text x="232" y="195" font-size="10.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">機會成本 (${Math.round(opp)})</text>
+      `;
+    }
+
+    function toggleSorterItem(btn) {
+      if (!btn) return;
+      const current = btn.getAttribute('data-kind');
+      const next = current === 'value' ? 'vehicle' : 'value';
+      btn.setAttribute('data-kind', next);
+      const badge = btn.querySelector('.sorter-badge');
+      if (badge) {
+        badge.textContent = next === 'value' ? '核心價值 · 值得堅守' : '階段載體 · 可以轉彎';
+      }
+    }
+
+    function setReflectionTopic(text) {
+      const input = document.getElementById('topic-input');
+      if (input) {
+        input.value = text;
+        updateReflectionState();
+      }
+    }
+
+    function setAnswer(qKey, val) {
+      SINK_STATE[qKey] = val;
+      const buttons = document.querySelectorAll(`.choice-btn[data-q="${qKey}"]`);
+      for (let i = 0; i < buttons.length; i++) {
+        const b = buttons[i];
+        b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
+      }
+      renderReflectionSummary();
+      persistReflectionState();
+    }
+
+    function updateReflectionState() {
+      const topicEl = document.getElementById('topic-input');
+      const goalEl = document.getElementById('goal-input');
+      const gratEl = document.getElementById('gratitude-input');
+      if (topicEl) SINK_STATE.topic = topicEl.value;
+      if (goalEl) SINK_STATE.goal = goalEl.value;
+      if (gratEl) SINK_STATE.gratitude = gratEl.value;
+      renderReflectionSummary();
+      persistReflectionState();
+    }
+
+    function renderReflectionSummary() {
+      const setTxt = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setTxt('summary-topic', SINK_STATE.topic.trim() || '尚未填寫正在面臨的抉擇');
+      setTxt('summary-goal', SINK_STATE.goal.trim() || '尚未填寫想留給未來的人生目標');
+      const gratText = SINK_STATE.gratitude.trim();
+      setTxt('summary-gratitude', gratText ? `「${gratText}」` : '「謝謝曾經努力過的自己。」');
+
+      let status = '';
+      let advice = '';
+
+      if (SINK_STATE.q1 === 'no' && SINK_STATE.q2 === 'sunk') {
+        status = `這是一個明確的轉彎訊號`;
+        advice = `當「重來一次不會再選」且「留下多半出於不甘心」時，你面對的已經不是原則問題，而是沉沒成本的引力。轉彎不是背叛過去，而是開始尊重現在的自己。`;
+      } else if (SINK_STATE.q1 === 'yes' && SINK_STATE.q2 === 'future') {
+        status = `這份堅持來自真實的熱愛與未來價值`;
+        advice = `既然回到原點仍願意選擇，且驅動你的是對未來的期待，那麼目前的困難只是過程。請分辨你需要調整的是「做法」，而不必輕易放棄「方向」。`;
+      } else if (SINK_STATE.q2 === 'sunk') {
+        status = `留意「捨不得」正在替你做決定`;
+        advice = `你或許對這個方向還有一絲感情，但要注意自己是否正為了證明當初沒錯而不斷追加投入。試著把過去的付出歸零，只看接下來的一年是否還快樂。`;
+      } else {
+        status = `正在重新校準「原則」與「路徑」之間`;
+        advice = `現在的猶豫非常正常。問問自己：如果不考慮任何人的期待與面子，明天起床後，什麼樣的生活節奏會讓你覺得更有尊嚴與平靜？`;
+      }
+
+      setTxt('summary-status', status);
+      setTxt('summary-advice', advice);
+    }
+
+    async function persistReflectionState() {
+      const msgEl = document.getElementById('save-status-msg');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            reflection: {
+              q1: SINK_STATE.q1,
+              q2: SINK_STATE.q2,
+              topic: SINK_STATE.topic,
+              goal: SINK_STATE.goal,
+              gratitude: SINK_STATE.gratitude
+            }
+          });
+          if (msgEl) msgEl.textContent = `筆記狀態已自動保存。`;
+        }
+      } catch (err) {
+        if (msgEl) msgEl.textContent = `目前處於離線預覽模式，無法寫入雲端狀態。`;
+      }
+    }
+
+    function exportReflectionNote() {
+      const statusEl = document.getElementById('summary-status');
+      const adviceEl = document.getElementById('summary-advice');
+      const statusText = statusEl ? statusEl.textContent : '';
+      const adviceText = adviceEl ? adviceEl.textContent : '';
+
+      const lines = [
+        `【人生轉彎決策卡｜換個屁股，換個腦袋】`,
+        `面臨的抉擇：${SINK_STATE.topic}`,
+        `綜合檢視：${statusText}`,
+        `思考建議：${adviceText}`,
+        `放下後想留給更重要的目標：${SINK_STATE.goal}`,
+        `給過去自己的感謝：${SINK_STATE.gratitude}`,
+        `--------------------------------`,
+        `「人生最珍貴的原則，不是永遠不轉彎，而是知道自己為什麼出發，也有勇氣重新選擇目的地。」`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'turning-point-reflection.txt'
+        });
+        const msgEl = document.getElementById('save-status-msg');
+        if (msgEl) msgEl.textContent = `已匯出文字檔 turning-point-reflection.txt。`;
+      }
+    }
+
+    function handleResetReflection(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再按一次確認重設';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設欄位';
+
+      SINK_STATE.q1 = 'no';
+      SINK_STATE.q2 = 'sunk';
+      SINK_STATE.topic = '';
+      SINK_STATE.goal = '';
+      SINK_STATE.gratitude = '';
+
+      const topicEl = document.getElementById('topic-input');
+      const goalEl = document.getElementById('goal-input');
+      const gratEl = document.getElementById('gratitude-input');
+      if (topicEl) topicEl.value = '';
+      if (goalEl) goalEl.value = '';
+      if (gratEl) gratEl.value = '';
+
+      setAnswer('q1', 'no');
+      setAnswer('q2', 'sunk');
+
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl) msgEl.textContent = `已清空欄位，請寫下屬於你自己的思考。`;
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    async function initApp() {
+      selectStage(0);
+      renderSimulator();
+      setupScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.reflection) {
+            const r = saved.reflection;
+            if (typeof r.topic === 'string') SINK_STATE.topic = r.topic;
+            if (typeof r.goal === 'string') SINK_STATE.goal = r.goal;
+            if (typeof r.gratitude === 'string') SINK_STATE.gratitude = r.gratitude;
+            if (r.q1) SINK_STATE.q1 = r.q1;
+            if (r.q2) SINK_STATE.q2 = r.q2;
+
+            const topicEl = document.getElementById('topic-input');
+            const goalEl = document.getElementById('goal-input');
+            const gratEl = document.getElementById('gratitude-input');
+            if (topicEl) topicEl.value = SINK_STATE.topic;
+            if (goalEl) goalEl.value = SINK_STATE.goal;
+            if (gratEl) gratEl.value = SINK_STATE.gratitude;
+
+            const q1Btns = document.querySelectorAll('.choice-btn[data-q="q1"]');
+            for (let i = 0; i < q1Btns.length; i++) {
+              q1Btns[i].setAttribute('aria-pressed', q1Btns[i].getAttribute('data-val') === SINK_STATE.q1 ? 'true' : 'false');
+            }
+            const q2Btns = document.querySelectorAll('.choice-btn[data-q="q2"]');
+            for (let i = 0; i < q2Btns.length; i++) {
+              q2Btns[i].setAttribute('aria-pressed', q2Btns[i].getAttribute('data-val') === SINK_STATE.q2 ? 'true' : 'false');
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to default values
+      }
+
+      renderReflectionSummary();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

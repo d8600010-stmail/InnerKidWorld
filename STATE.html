@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>大頭怪叔叔的真相：資訊缺角、心理偏誤與 STATE 親師溝通法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data & diagram series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese listed first per Non-Latin guidance) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #3b593f;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+      --moss-tint: rgba(74, 93, 70, 0.12);
+      --cinnabar-tint: rgba(158, 59, 43, 0.1);
+      --ochre-tint: rgba(138, 111, 72, 0.14);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .zh-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    /* Masthead / Hero */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      max-width: 46ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .story-note {
+      display: inline-block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Defining treatment 1: Vertical cinnabar hanko seal stamp */
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+      line-height: 1.3;
+    }
+
+    /* Summary Washi Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Defining treatment 2: Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card.cinnabar-spine {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .washi-card .metric-note {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Section Structure */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .narrative-section:first-of-type {
+      border-top: none;
+      padding-top: var(--space-sm);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .section-lead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    /* Dialogue excerpt block */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quote-block {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .quote-block.teacher {
+      border-left: var(--rule-moss-left);
+    }
+    .quote-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Section 1: Perspective Switcher & SVG Scene */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .kiln-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container);
+    }
+    .kiln-btn:active {
+      transform: translateY(1px);
+    }
+    .kiln-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .kiln-btn.is-secondary-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .kiln-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .perspective-stage {
+      container-type: inline-size;
+    }
+
+    .perspective-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    @container (max-width: 680px) {
+      .perspective-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-canvas-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 330px;
+    }
+    .svg-canvas-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      display: block;
+    }
+
+    .perspective-copy {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .clue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clue-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .clue-item.is-alert {
+      border-left: var(--rule-cinnabar-left);
+      background: var(--cinnabar-tint);
+    }
+
+    /* Interactive Section 2: STATE Stepper */
+    .state-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .state-step-btn {
+      min-height: 54px;
+      padding: var(--space-sm);
+      border: var(--rule-linen);
+      border-bottom: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .state-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .state-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .state-letter {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .state-step-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    .state-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .state-speech-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .state-speech-box.is-impulsive {
+      border-left: var(--rule-cinnabar-left);
+      background: var(--cinnabar-tint);
+    }
+
+    .compare-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .safety-boundary-callout {
+      background: var(--cinnabar-tint);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .safety-boundary-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      font-size: 1.05rem;
+    }
+
+    /* Section 3: Psychology Cards + Interactive Bias Scenario Checker */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .concept-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .concept-card h3 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+    .concept-cite {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+    .concept-story-link {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz / Scenario Matcher */
+    .quiz-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--moss-tint);
+      border: 2px solid var(--secondary);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--cinnabar-tint);
+      border: 2px solid var(--tertiary);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* Section 4: 5 Ready-to-Use Phrases */
+    .phrase-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .phrase-row {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .phrase-num {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      border-radius: var(--rounded);
+    }
+    .phrase-quote {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .phrase-meta {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .copy-status {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Section 5: Resolution & Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .kiln-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .reframe-output {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* References Table */
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .ref-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-linen);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .ref-list li:last-child { border-bottom: none; }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .state-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .state-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .phrase-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .phrase-num { justify-self: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <span class="mono-kicker">CASE STUDY · 親師溝通與心理安全感</span>
+        <h1 class="display-title">大頭怪叔叔的真相：當「資訊缺角」遇見心理偏誤</h1>
+        <p class="subhead-moss">放學後校門口的性騷擾指控，如何透過 STATE 溝通法降溫、查證，並從一場誤會走回彼此信任。</p>
+        <div class="story-note">
+          本文故事改編自「槑喆醫師」衛教敘事（故事人物與情節為虛構情境，心理學概念與文獻為真實學術研究）。
+        </div>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">親師實錄</div>
+    </header>
+
+    <!-- Core Metrics / Anchors -->
+    <section aria-label="核心摘要指標" class="summary-strip">
+      <div class="washi-card">
+        <span class="mono-kicker">FRAMEWORK · 對話架構</span>
+        <div class="metric-val">STATE 5 步</div>
+        <div class="metric-note">出自《Crucial Conversations》，先分享事實、緩解防衛，再邀請共同查證。</div>
+      </div>
+      <div class="washi-card moss-spine">
+        <span class="mono-kicker">PSYCHOLOGY · 認知盲點</span>
+        <div class="metric-val">4 項心理機制</div>
+        <div class="metric-note">確認性偏誤、基本歸因謬誤、情緒化推理，以及守護孩子敢說的心理安全感。</div>
+      </div>
+      <div class="washi-card cinnabar-spine">
+        <span class="mono-kicker">PROTECTION · 安全底線</span>
+        <div class="metric-val">先降溫，不代查</div>
+        <div class="metric-note">STATE 用於穩住對話，絕不取代校方與社政單位的兒少保護通報流程。</div>
+      </div>
+    </section>
+
+    <!-- Section 1: The Story Hook & Perspective Explorer -->
+    <section class="narrative-section reveal-section" id="sec-incident">
+      <div class="section-header">
+        <span class="mono-kicker">01 · THE INFORMATION GAP</span>
+        <h2 class="section-title">校門口的風暴：一句「資訊缺角」如何長成恐慌？</h2>
+        <p class="section-lead">放學後的校門口，媽媽臉色漲紅地衝向四年級導師 April。聽到「性騷擾」指控的瞬間，老師腦中閃過委屈與驚愕，但她深吸一口氣，決定先不辯解——因為孩子的安全永遠比輸贏重要。</p>
+      </div>
+
+      <div class="dialogue-grid">
+        <div class="quote-block">
+          <span class="quote-speaker">媽媽（焦急指控）</span>
+          <div class="quote-text">「老師，我女兒說，慶典有個長頭髮的怪人，一直盯著她，還貼近她！你們到底有沒有在看小孩？」</div>
+        </div>
+        <div class="quote-block teacher">
+          <span class="quote-speaker">April 老師（內心剎車）</span>
+          <div class="quote-text">她很想大喊「怎麼可能！」，但她提醒自己：先別辯解，孩子會害怕是真的，先聽清楚發生了什麼事。</div>
+        </div>
+      </div>
+
+      <!-- Interactive 1: Perspective Gap & SVG Reveal -->
+      <div class="interactive-panel" aria-labelledby="perspective-title">
+        <div>
+          <span class="mono-kicker">INTERACTIVE DIAGRAM · 視角與真相切換器</span>
+          <h3 id="perspective-title" style="font-size: 1.3rem;">點擊切換三重視角：看見大腦如何補完「恐怖片」</h3>
+        </div>
+
+        <div class="mode-tabs" role="group" aria-label="選擇視角">
+          <button type="button" class="kiln-btn is-active" id="btn-mode-child" onclick="setPerspectiveMode('child')">
+            <span>01. 女兒的原話（片段線索）</span>
+          </button>
+          <button type="button" class="kiln-btn" id="btn-mode-mom" onclick="setPerspectiveMode('mom')">
+            <span>02. 媽媽腦中補完（偏誤警報）</span>
+          </button>
+          <button type="button" class="kiln-btn" id="btn-mode-truth" onclick="setPerspectiveMode('truth')">
+            <span>03. 節目單揭曉（完整真相）</span>
+          </button>
+        </div>
+
+        <div class="perspective-stage">
+          <div class="perspective-layout">
+            <!-- SVG Illustration Box -->
+            <div class="svg-canvas-box">
+              <svg id="parade-svg" viewBox="0 0 420 320" role="img" aria-labelledby="svg-scene-title">
+                <title id="svg-scene-title">校慶巡遊人物與認知視角圖解</title>
+                <!-- Ground line -->
+                <line x1="24" y1="286" x2="396" y2="286" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text x="28" y="304" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">公共廣場巡遊動線</text>
+
+                <!-- Child Observer on Left -->
+                <g id="svg-child">
+                  <circle cx="74" cy="212" r="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.8" />
+                  <path d="M58 286 L62 232 Q74 226 86 232 L90 286 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8" />
+                  <text x="74" y="188" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">四年級女兒</text>
+                </g>
+
+                <!-- Motion / Proximity Arrows -->
+                <g id="svg-proximity">
+                  <path d="M188 220 L114 220" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="5 4" />
+                  <polygon points="110,220 120,215 120,225" fill="var(--tertiary)" />
+                  <text id="svg-arrow-label" x="150" y="208" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700">一直晃過來</text>
+                </g>
+
+                <!-- LAYER A: Child's Scary Silhouette / Fragmented View -->
+                <g id="layer-silhouette">
+                  <!-- Shadowy giant head & long hair -->
+                  <path d="M235 64 C210 68, 200 108, 204 152 L218 152 C216 116, 224 98, 240 94" fill="var(--on-surface)" opacity="0.82" />
+                  <ellipse cx="268" cy="100" rx="44" ry="48" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.2" />
+                  <!-- Scary expression lines -->
+                  <path d="M248 90 L260 95 M288 90 L276 95" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="255" cy="102" r="3.5" fill="var(--on-surface)" />
+                  <circle cx="281" cy="102" r="3.5" fill="var(--on-surface)" />
+                  <path d="M254 122 Q268 114 282 122" fill="none" stroke="var(--on-surface)" stroke-width="2.2" />
+                  <!-- Long hair strands -->
+                  <path d="M298 76 C318 98, 316 138, 304 166" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+                  <!-- Ambiguous carried figure silhouette on back -->
+                  <path d="M295 148 C326 140, 342 162, 336 212 L292 214 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- Body & legs -->
+                  <rect x="238" y="148" width="54" height="78" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+                  <line x1="252" y1="226" x2="246" y2="286" stroke="var(--outline)" stroke-width="3" />
+                  <line x1="278" y1="226" x2="286" y2="286" stroke="var(--outline)" stroke-width="3" />
+                  <!-- Question marks -->
+                  <text x="342" y="138" fill="var(--tertiary)" font-size="18" font-weight="700">?</text>
+                  <text x="210" y="56" fill="var(--tertiary)" font-size="14" font-weight="700">臉好可怕</text>
+                </g>
+
+                <!-- LAYER B: Mom's Threat Overlay (shown in 'mom' mode) -->
+                <g id="layer-mom-overlay" style="display: none;">
+                  <rect x="198" y="34" width="186" height="240" rx="2" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4" />
+                  <rect x="206" y="18" width="170" height="24" rx="2" fill="var(--tertiary)" />
+                  <text x="291" y="34" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">大腦補完：陌生怪人威脅</text>
+                  <text x="334" y="184" fill="var(--tertiary)" font-size="11" font-weight="700">背著人靠近？</text>
+                </g>
+
+                <!-- LAYER C: The Comedy Parade Truth (shown in 'truth' mode) -->
+                <g id="layer-truth" style="display: none;">
+                  <!-- Giant Balloon Head -->
+                  <ellipse cx="262" cy="94" rx="42" ry="46" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.2" />
+                  <!-- Wig / Long hair on balloon -->
+                  <path d="M222 86 C214 114, 218 144, 230 156" fill="none" stroke="var(--data-4)" stroke-width="5" stroke-linecap="round" />
+                  <path d="M302 86 C312 114, 308 144, 294 156" fill="none" stroke="var(--data-4)" stroke-width="5" stroke-linecap="round" />
+                  <!-- Painted comical balloon face -->
+                  <circle cx="248" cy="90" r="4" fill="var(--on-surface)" />
+                  <circle cx="276" cy="90" r="4" fill="var(--on-surface)" />
+                  <circle cx="240" cy="102" r="6" fill="var(--tertiary)" opacity="0.35" />
+                  <circle cx="284" cy="102" r="6" fill="var(--tertiary)" opacity="0.35" />
+                  <path d="M248 108 Q262 118 276 108" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+
+                  <!-- Real Performer inside -->
+                  <rect x="240" y="142" width="46" height="82" rx="4" fill="var(--moss-tint)" stroke="var(--secondary)" stroke-width="2" />
+                  <line x1="252" y1="224" x2="246" y2="286" stroke="var(--secondary)" stroke-width="3" />
+                  <line x1="274" y1="224" x2="280" y2="286" stroke="var(--secondary)" stroke-width="3" />
+
+                  <!-- Fake legs strapped to waist (facing left) -->
+                  <path d="M240 198 L208 206 L202 238" fill="none" stroke="var(--data-4)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <ellipse cx="198" cy="242" rx="8" ry="4" fill="var(--on-surface)" />
+
+                  <!-- Stuffed "Wife" Doll strapped on back -->
+                  <circle cx="314" cy="150" r="14" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8" />
+                  <line x1="309" y1="148" x2="311" y2="148" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="317" y1="148" x2="319" y2="148" stroke="var(--on-surface)" stroke-width="2" />
+                  <line x1="310" y1="155" x2="318" y2="155" stroke="var(--on-surface)" stroke-width="1.5" />
+                  <path d="M294 166 L326 168 L322 214 L290 210 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.8" />
+
+                  <!-- Direct Diagram Annotations -->
+                  <line x1="262" y1="48" x2="262" y2="32" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="262" y="25" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">頭像氣球（長假髮）</text>
+
+                  <line x1="328" y1="150" x2="352" y2="136" stroke="var(--secondary)" stroke-width="1.2" />
+                  <text x="355" y="138" fill="var(--secondary)" font-size="11" font-weight="700">「老婆」玩偶</text>
+                  <text x="355" y="152" fill="var(--on-surface-variant)" font-size="10">（全程無表情）</text>
+
+                  <line x1="202" y1="226" x2="176" y2="256" stroke="var(--data-4)" stroke-width="1.2" />
+                  <text x="172" y="270" text-anchor="middle" fill="var(--data-4)" font-size="11" font-weight="700">腰間裝飾假腿</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Text Interpretation Panel -->
+            <div class="perspective-copy" id="perspective-copy-box">
+              <div>
+                <span class="zh-tag" id="persp-tag">視角 01 · 孩子口述</span>
+                <h4 id="persp-heading" style="font-size: 1.25rem; margin-top: var(--space-sm); margin-bottom: var(--space-sm);">女兒回家的完整原話</h4>
+                <p id="persp-desc" style="font-size: 0.98rem;">孩子其實只描述了自己看到的視覺片段與害怕的感覺，並沒有提到任何肢體碰觸。</p>
+              </div>
+              <ul class="clue-list" id="persp-clues">
+                <li class="clue-item">「有一個長頭髮的人，臉好可怕」</li>
+                <li class="clue-item">「背著一個人，一直晃過來，我好怕」</li>
+                <li class="clue-item">關鍵缺角：沒說清楚對方的身高比例、道具材質，也沒說有被碰到。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: STATE 5-Step Walkthrough -->
+    <section class="narrative-section reveal-section" id="sec-state">
+      <div class="section-header">
+        <span class="mono-kicker">02 · DE-ESCALATION PROTOCOL</span>
+        <h2 class="section-title">高張力時刻怎麼回？April 老師的 STATE 降溫五步</h2>
+        <p class="section-lead">面對情緒已經衝上頂點的家長，April 沒有落入「辯解—對立」的泥淖，而是運用《Crucial Conversations》提出的 STATE 溝通架構，把對話從情緒指控拉回事實查證。</p>
+      </div>
+
+      <div class="interactive-panel" aria-labelledby="state-explorer-title">
+        <div class="compare-toggle-row">
+          <div>
+            <span class="mono-kicker">STEP-BY-STEP WALKTHROUGH</span>
+            <h3 id="state-explorer-title" style="font-size: 1.25rem;">依序點選 S-T-A-T-E，檢視溝通策略與對照</h3>
+          </div>
+          <button type="button" class="kiln-btn" id="btn-compare-impulse" onclick="toggleImpulseCompare()">
+            <span>切換對照：如果當下衝動反駁</span>
+          </button>
+        </div>
+
+        <div class="state-nav" role="tablist" aria-label="STATE 五步驟">
+          <button type="button" class="state-step-btn is-active" id="state-tab-0" onclick="selectStateStep(0)">
+            <span class="state-letter">S · SHARE</span>
+            <span class="state-step-name">分享事實</span>
+          </button>
+          <button type="button" class="state-step-btn" id="state-tab-1" onclick="selectStateStep(1)">
+            <span class="state-letter">T · TELL</span>
+            <span class="state-step-name">說出理解</span>
+          </button>
+          <button type="button" class="state-step-btn" id="state-tab-2" onclick="selectStateStep(2)">
+            <span class="state-letter">A · ASK</span>
+            <span class="state-step-name">詢問看法</span>
+          </button>
+          <button type="button" class="state-step-btn" id="state-tab-3" onclick="selectStateStep(3)">
+            <span class="state-letter">T · TALK</span>
+            <span class="state-step-name">試探表達</span>
+          </button>
+          <button type="button" class="state-step-btn" id="state-tab-4" onclick="selectStateStep(4)">
+            <span class="state-letter">E · ENCOURAGE</span>
+            <span class="state-step-name">鼓勵查證</span>
+          </button>
+        </div>
+
+        <div class="state-detail-grid">
+          <div class="state-speech-box" id="state-speech-card">
+            <span class="zh-tag" id="state-badge">S · 分享事實（Share your facts）</span>
+            <div class="quote-text" id="state-quote">「媽媽，我先說我親眼看到的。活動在公共廣場，全班都在，我全程在旁邊。我沒看到任何人碰觸孩子。但我也同意，她會害怕是真的。」</div>
+            <p id="state-action-note" style="font-size: 0.92rem; color: var(--on-surface-variant);">April 先陳述可觀察的客觀情境，同時不否認孩子的害怕感受。</p>
+          </div>
+
+          <div class="washi-card" style="height: 100%; display: grid; gap: var(--space-sm); align-content: start;">
+            <span class="mono-kicker">WHY THIS WORKS · 溝通關鍵</span>
+            <h4 id="state-why-title" style="font-size: 1.12rem;">先對齊事實與感受，不急著貼標籤</h4>
+            <p id="state-why-body" style="font-size: 0.95rem;">事實是衝突中最少爭議的起點。承認「她會害怕是真的」，能讓家長感覺孩子被接住，防禦心立刻下降。</p>
+            <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-xs);">
+              <button type="button" class="kiln-btn" id="btn-prev-state" onclick="stepState(-1)" disabled>上一步</button>
+              <button type="button" class="kiln-btn" id="btn-next-state" onclick="stepState(1)">下一步</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="safety-boundary-callout">
+          <div class="safety-boundary-title">兒童保護與專業邊界提醒</div>
+          <p style="font-size: 0.93rem;">STATE 出自《Crucial Conversations》一書，是幫助對話降溫的溝通架構，不是臨床診斷工具。一旦懷疑涉及性騷擾，或孩子提及任何被碰觸、被威脅的情事，校方與師長就必須嚴肅依兒少保護流程通報處理——溝通降溫絕不能取代校方或社政單位的正式調查。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Psychology Classroom & Interactive Bias Identifier -->
+    <section class="narrative-section reveal-section" id="sec-psychology">
+      <div class="section-header">
+        <span class="mono-kicker">03 · PSYCHOLOGY CLASSROOM</span>
+        <h2 class="section-title">心理學小教室：五個在場邊悄悄運作的心理機制</h2>
+        <p class="section-lead">這場從「氣球偶戲」演變成「性騷擾警報」的誤會，背後其實有清楚的認知偏誤與心理安全感原理可循。</p>
+      </div>
+
+      <div class="concept-grid">
+        <article class="concept-card">
+          <span class="concept-cite">Nickerson, 1998</span>
+          <h3>確認性偏誤（Confirmation Bias）</h3>
+          <p style="font-size: 0.95rem;">人一旦有了初步想法，就容易主動挑選、放大支持該想法的資訊，並忽略其他可能。</p>
+          <div class="concept-story-link"><strong>情境對照：</strong>媽媽一聽到「長頭髮、靠近」，腦中警報先響，便自動濾掉了孩子並未提及碰觸的事實。</div>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-cite">Ross, 1977；Gilbert &amp; Malone, 1995</span>
+          <h3>基本歸因謬誤（Fundamental Attribution Error）</h3>
+          <p style="font-size: 0.95rem;">我們常把別人的行為直接歸因於內在個性或惡意意圖，卻低估了當下情境脈絡的影響。</p>
+          <div class="concept-story-link"><strong>情境對照：</strong>演出者搖晃靠近、緊盯人群，其實是「老公背老婆」巡遊劇本的規定動作，並非針對孩子的惡意跟蹤。</div>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-cite">認知行為心理學概念</span>
+          <h3>情緒化推理（Emotional Reasoning）</h3>
+          <p style="font-size: 0.95rem;">把強烈的情緒感受直接當成客觀事實的證明——「我覺得好害怕」不等於「實質侵害真的發生」。</p>
+          <div class="concept-story-link"><strong>情境對照：</strong>害怕是需要被重視的重要線索，但它代表「孩子受驚了」，還需要配合客觀事證才能判斷危險性質。</div>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-cite">Edmondson, 1999</span>
+          <h3>心理安全感（Psychological Safety）</h3>
+          <p style="font-size: 0.95rem;">原用於團隊研究，延伸到親子與師生關係同樣關鍵：孩子必須確信「說出來不會被罵、被取笑或被忽略」，才敢開口。</p>
+          <div class="concept-story-link"><strong>情境對照：</strong>即使最後發現是烏龍，媽媽與老師依然肯定孩子「願意說出來很棒」，保護了她未來的求助意願。</div>
+        </article>
+
+        <article class="concept-card cinnabar-spine">
+          <span class="concept-cite">兒少保護實務原則</span>
+          <h3>兒童保護（Child Protection）</h3>
+          <p style="font-size: 0.95rem;">溝通技巧與調查程序各有分工：先用溫和提問與輔導室協助釐清，同時堅守法定通報責任。</p>
+          <div class="concept-story-link"><strong>情境對照：</strong>April 明確承諾「若孩子提到任何碰觸或威脅，一定依兒少保護流程通報」，讓家長安心合作查證。</div>
+        </article>
+      </div>
+
+      <!-- Interactive 3: Psychology Scenario Matcher -->
+      <div class="quiz-box" aria-labelledby="quiz-heading">
+        <div class="quiz-header">
+          <div>
+            <span class="mono-kicker">CONCEPT CHECK · 情境辨識練習</span>
+            <h3 id="quiz-heading" style="font-size: 1.25rem;">這句話背後啟動了哪一個心理機制？</h3>
+          </div>
+          <span class="zh-tag" id="quiz-counter">題目 1 / 3</span>
+        </div>
+
+        <p id="quiz-prompt" style="font-family: var(--font-headline); font-size: 1.12rem; font-weight: 500; background: var(--background); padding: var(--space-md); border-radius: var(--rounded); border: var(--rule-linen);">
+          情境一：媽媽聽完女兒說「長頭髮的人背著人晃過來」，立刻認定對方就是故意盯上小孩的怪叔叔，忽略了學校正舉辦大型公開慶典的脈絡。
+        </p>
+
+        <div class="quiz-options" id="quiz-options-wrap">
+          <button type="button" class="quiz-option-btn" onclick="answerQuiz(0)">確認性偏誤</button>
+          <button type="button" class="quiz-option-btn" onclick="answerQuiz(1)">基本歸因謬誤</button>
+          <button type="button" class="quiz-option-btn" onclick="answerQuiz(2)">情緒化推理</button>
+          <button type="button" class="quiz-option-btn" onclick="answerQuiz(3)">心理安全感</button>
+        </div>
+
+        <div class="quiz-feedback" id="quiz-feedback" style="display: none;"></div>
+
+        <div style="display: flex; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="kiln-btn" id="btn-quiz-next" onclick="nextQuiz()" style="display: none;">下一題情境</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 5 Ready-to-Use Phrases -->
+    <section class="narrative-section reveal-section" id="sec-phrases">
+      <div class="section-header">
+        <span class="mono-kicker">04 · PRACTICAL PHRASEBOOK</span>
+        <h2 class="section-title">五句可直接用的親師降溫句型</h2>
+        <p class="section-lead">情緒升溫時，大腦很難臨時組織好聽的話。以下五句來自原文的實用句型，可直接點選複製保存。</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+        <button type="button" class="kiln-btn is-active" onclick="copyAllPhrases(this)">
+          <span>一鍵複製全部五句</span>
+        </button>
+        <span class="copy-status" id="copy-global-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="phrase-list">
+        <div class="phrase-row">
+          <span class="phrase-num">01</span>
+          <div>
+            <div class="phrase-quote">「我先說我看到的事實，再聽聽你知道的，好嗎？」</div>
+            <div class="phrase-meta">對應 S（分享事實）：先定錨客觀畫面，邀請對方補充視角。</div>
+          </div>
+          <button type="button" class="kiln-btn" onclick="copySinglePhrase(0, this)">複製這句</button>
+        </div>
+
+        <div class="phrase-row">
+          <span class="phrase-num">02</span>
+          <div>
+            <div class="phrase-quote">「我的理解可能不完整，想先確認一下。」</div>
+            <div class="phrase-meta">對應 T（說出理解）：保留修正空間，降低「我在指責你」的威脅感。</div>
+          </div>
+          <button type="button" class="kiln-btn" onclick="copySinglePhrase(1, this)">複製這句</button>
+        </div>
+
+        <div class="phrase-row">
+          <span class="phrase-num">03</span>
+          <div>
+            <div class="phrase-quote">「可以請你完整說一次孩子的原話嗎？我會認真聽。」</div>
+            <div class="phrase-meta">對應 A（詢問看法）：區分「孩子原話」與「大人的推論」。</div>
+          </div>
+          <button type="button" class="kiln-btn" onclick="copySinglePhrase(2, this)">複製這句</button>
+        </div>
+
+        <div class="phrase-row">
+          <span class="phrase-num">04</span>
+          <div>
+            <div class="phrase-quote">「這可能是誤會，但也可能不是，我們一起查清楚。」</div>
+            <div class="phrase-meta">對應 T + E（試探表達與鼓勵查證）：既不草率否定，也不先下定論。</div>
+          </div>
+          <button type="button" class="kiln-btn" onclick="copySinglePhrase(3, this)">複製這句</button>
+        </div>
+
+        <div class="phrase-row">
+          <span class="phrase-num">05</span>
+          <div>
+            <div class="phrase-quote">「不管結果如何，孩子的害怕都值得被接住。」</div>
+            <div class="phrase-meta">對應心理安全感：不說「那沒什麼」，肯定孩子願意求助的勇氣。</div>
+          </div>
+          <button type="button" class="kiln-btn" onclick="copySinglePhrase(4, this)">複製這句</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Gentle Resolution & Response Reframer -->
+    <section class="narrative-section reveal-section" id="sec-resolution">
+      <div class="section-header">
+        <span class="mono-kicker">05 · RESOLUTION &amp; PRACTICE</span>
+        <h2 class="section-title">道歉與溫柔的收尾：守護真相，也守護信任</h2>
+        <p class="section-lead">翻開節目單、放大照片後，媽媽倒抽一口氣：「所以她說『背著一個人』……是背著玩偶？」April 忍住笑說：「而且那位『老婆』全程沒有表情，比我們班午休還安靜。」緊繃的空氣終於鬆開。</p>
+      </div>
+
+      <div class="dialogue-grid">
+        <div class="quote-block">
+          <span class="quote-speaker">媽媽紅著眼眶道歉</span>
+          <div class="quote-text">「對不起，我還沒搞清楚就先指責妳。」</div>
+        </div>
+        <div class="quote-block teacher">
+          <span class="quote-speaker">April 老師的理解與提醒</span>
+          <div class="quote-text">「您是想保護孩子，這一點我完全懂。而且她的害怕是真的，我們不要說『那沒什麼』，要告訴她：『妳願意說，很棒。』」</div>
+        </div>
+      </div>
+
+      <div class="washi-card moss-spine">
+        <span class="mono-kicker">THAT NIGHT · 睡前親子對話</span>
+        <p>那晚，媽媽對女兒說：「謝謝妳告訴我。那個大頭表演很嚇人，媽媽懂。」女兒小聲問：「所以那個『太太』是假的嗎？」</p>
+        <p><strong>結語：</strong>孩子的感受值得被傾聽，家長的擔心值得被理解，老師的解釋也值得被聽見。真正成熟的溝通，不是急著證明誰對誰錯，而是一起找出事實，守護彼此的信任。</p>
+      </div>
+
+      <!-- Interactive 4: Gentle Reframing Practice -->
+      <div class="interactive-panel" aria-labelledby="reframe-title">
+        <div>
+          <span class="mono-kicker">CONVERSATION REFRAMER · 雙向語氣轉換練習</span>
+          <h3 id="reframe-title" style="font-size: 1.25rem;">試試看：將容易引發防衛或讓孩子沉默的話，轉為 STATE 安全回應</h3>
+        </div>
+
+        <div class="builder-grid">
+          <div class="field-group">
+            <label class="field-label" for="select-trigger">選擇高張力情境語句</label>
+            <select id="select-trigger" class="kiln-select" onchange="updateReframer()">
+              <option value="0">家長質問：「你們到底有沒有在看小孩？」</option>
+              <option value="1">大人脫口：「那只是氣球玩偶，沒什麼好怕的！」</option>
+              <option value="2">老師急著辯解：「不可能！我全程盯著，絕對沒這回事！」</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-goal">選擇回應核心目標</label>
+            <select id="select-goal" class="kiln-select" onchange="updateReframer()">
+              <option value="state">使用 STATE 降溫並邀請查證</option>
+              <option value="safety">優先接住孩子心理安全感</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reframe-output" id="reframe-output-box">
+          <span class="zh-tag" id="reframe-tag">建議轉譯回應 · 親師降溫</span>
+          <div class="quote-text" id="reframe-text">「您會擔心孩子的安全是人之常情，如果是我的孩子我一樣會緊張。我先說明我現場看到的狀況，也想聽聽孩子完整怎麼說，我們再一起對照照片和活動紀錄。」</div>
+          <p id="reframe-why" style="font-size: 0.92rem; color: var(--on-surface-variant);">先同理保護孩子的動機，再用「分享事實＋詢問看法」把焦點從究責轉向合作。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- References Footer -->
+    <footer class="narrative-section reveal-section" id="sec-references">
+      <div class="section-header">
+        <span class="mono-kicker">REFERENCES · 學術參考文獻</span>
+        <h2 class="section-title" style="font-size: var(--subhead-size);">心理學概念與溝通架構文獻來源</h2>
+      </div>
+      <ul class="ref-list">
+        <li>Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <em>Administrative Science Quarterly</em>, 44(2), 350–383.</li>
+        <li>Gilbert, D. T., &amp; Malone, P. S. (1995). The correspondence bias. <em>Psychological Bulletin</em>, 117(1), 21–38.</li>
+        <li>Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. <em>Review of General Psychology</em>, 2(2), 175–220.</li>
+        <li>Ross, L. (1977). The intuitive psychologist and his shortcomings: Distortions in the attribution process. <em>Advances in Experimental Social Psychology</em>, 10, 173–220.</li>
+        <li>Patterson, K., Grenny, J., McMillan, R., &amp; Switzler, A. (2012). <em>Crucial conversations: Tools for talking when stakes are high</em> (2nd ed.). McGraw-Hill.</li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <script>
+    // Data definitions using template literals for defensive safety
+    const PERSPECTIVE_DATA = {
+      child: {
+        tag: `視角 01 · 孩子口述`,
+        heading: `女兒回家的片段原話`,
+        desc: `孩子受驚後往往只記得最突出、最令她不舒服的視覺刺激，表達上存在「資訊缺角」，但害怕的情緒是百分之百真實的。`,
+        clues: [
+          { text: `「有一個長頭髮的人，臉好可怕」`, alert: false },
+          { text: `「背著一個人，一直晃過來，我好怕」`, alert: false },
+          { text: `關鍵缺角：並未提到有人碰觸她，也沒辨識出頭像氣球與道具服裝。`, alert: false }
+        ],
+        arrowLabel: `一直晃過來`
+      },
+      mom: {
+        tag: `視角 02 · 大腦自動補完`,
+        heading: `當缺角線索遇上危機警報`,
+        desc: `家長出於保護本能，大腦在幾秒內把「長頭髮的陌生人」、「背著人」、「貼近孩子」串成高風險劇本，並對老師產生「沒在顧小孩」的歸因。`,
+        clues: [
+          { text: `確認性偏誤：只抓緊支持「怪人靠近」的字眼，未追問有無碰觸。`, alert: true },
+          { text: `基本歸因謬誤：把晃動貼近解讀成惡意跟蹤，低估公開慶典的情境。`, alert: true },
+          { text: `情緒化推理：將「孩子好怕」直接等同於「已經發生侵害」。`, alert: true }
+        ],
+        arrowLabel: `貼近盯著看？`
+      },
+      truth: {
+        tag: `視角 03 · 節目單與照片真相`,
+        heading: `搞笑版「老公背老婆」大頭氣球巡遊`,
+        desc: `翻開活動手冊與放大現場照片後真相大白：演出者戴著誇張的頭像氣球，腰間裝了兩隻假腿，背上綁著無表情的「老婆」玩偶，搖晃行走是劇本橋段。`,
+        clues: [
+          { text: `頭像氣球＋長假髮：從低視角近距離看，確實巨大又嚇人。`, alert: false },
+          { text: `「背著一個人」：其實是背上固定著安靜無表情的玩偶太太。`, alert: false },
+          { text: `公共廣場全班都在：April 全程在旁，無人碰觸孩子。`, alert: false }
+        ],
+        arrowLabel: `搞笑巡遊搖晃步伐`
+      }
+    };
+
+    const STATE_STEPS = [
+      {
+        badge: `S · 分享事實（Share your facts）`,
+        quote: `「媽媽，我先說我親眼看到的。活動在公共廣場，全班都在，我全程在旁邊。我沒看到任何人碰觸孩子。但我也同意，她會害怕是真的。」`,
+        note: `先陳述親眼可見的事實，同時肯定孩子的恐懼感受，不急著否認。`,
+        whyTitle: `從最少爭議的「事實」起手，並接住情緒`,
+        whyBody: `事實（公共廣場、老師全程在旁、未見碰觸）能穩定現場資訊；而承認「她會害怕是真的」，讓家長立刻感受到老師站在同一陣線。`,
+        impulsiveQuote: `「怎麼可能！活動現場那麼多人，我眼睛全程盯著，絕對不可能發生性騷擾！」`,
+        impulsiveNote: `衝動反駁只會讓家長覺得「老師在推卸責任、不相信我女兒」，衝突瞬間升級。`
+      },
+      {
+        badge: `T · 說出理解（Tell your story）`,
+        quote: `「依照我當時看到的情況，這可能是一場表演造成的誤會。不過我的角度可能不完整，我們還是需要確認孩子真正經歷了什麼。」`,
+        note: `說出自己初步的判斷，但主動加上「我的角度可能不完整」作為緩衝。`,
+        whyTitle: `把判斷當成「暫時假設」，而非絕對定論`,
+        whyBody: `這一步在示範謙遜與開放：告訴家長我沒有要硬拗，只要有沒看見的死角，我願意一起釐清。`,
+        impulsiveQuote: `「一定是妳女兒自己看錯了，那邊明明就是表演區，有什麼好緊張的？」`,
+        impulsiveNote: `直接否定對方的推論，會讓對話變成「誰比較有理」的權力角力。`
+      },
+      {
+        badge: `A · 詢問看法（Ask for others' paths）`,
+        quote: `「可以請您完整告訴我，她原話是怎麼說的嗎？」（April 接著安靜聽，沒有插話，連點頭都很克制。）`,
+        note: `邀請對方還原原始訊息，並給出不被打斷的傾聽空間。`,
+        whyTitle: `讓家長自己聽見「原話」與「推論」的落差`,
+        whyBody: `故事中，媽媽一字一句複述完女兒原話後，自己也愣住了：「她好像沒說……有被碰到。」安靜傾聽比反駁更有說服力。`,
+        impulsiveQuote: `「妳先冷靜一點聽我講完，不要孩子說什麼妳就信什麼好嗎？」`,
+        impulsiveNote: `打斷家長並質疑其判斷力，會徹底關閉對方的傾聽大門。`
+      },
+      {
+        badge: `T · 試探表達（Talk tentatively）`,
+        quote: `「所以會不會是『被嚇到』，而不是『被侵犯』？當然，我們不能先下定論。」`,
+        note: `用「會不會是……」的試探語氣提出另一種可能，把空間留給事實說話。`,
+        whyTitle: `區分「驚嚇」與「侵害」，不把可能說死`,
+        whyBody: `「試探表達」替雙方搭起台階，讓家長能安全地重新檢視原本的結論，同時保留謹慎查證的空間。`,
+        impulsiveQuote: `「你看吧！我就說只是被嚇到而已，根本不是什麼侵犯，妳太小題大作了。」`,
+        impulsiveNote: `急著宣布自己猜對了，會讓焦急的家長感到羞愧或被嘲笑，破壞信任。`
+      },
+      {
+        badge: `E · 鼓勵查證（Encourage testing）`,
+        quote: `「我們一起看活動手冊、現場照片，也請輔導室一起，用溫和的方式再問孩子一次，好嗎？如果孩子提到任何被碰觸、被威脅的事，我們一定依兒少保護流程通報處理。」`,
+        note: `邀請共同查對物證、引入輔導專業，並明確劃出兒少保護通報承諾。`,
+        whyTitle: `用「共同查證」取代口水戰，守住兒少保護底線`,
+        whyBody: `拿出血淋淋的對立情緒之後，用節目單、照片與輔導室溫和訪談還原真相；同時表明絕不包庇或息事寧人，是建立最高信任的關鍵。`,
+        impulsiveQuote: `「不信的話妳自己去問學校其他人，我問心無愧。」`,
+        impulsiveNote: `把查證責任丟回給家長單打獨鬥，不僅無法解決誤會，也可能延誤真正的兒少保護介入。`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: `情境一：媽媽聽完女兒說「長頭髮的人背著人晃過來」，直接認定對方是惡意跟蹤小孩的怪人，完全忽略當天是全校公開慶典的表演動線。`,
+        correct: 1,
+        explanation: `正確答案是「基本歸因謬誤」（Ross, 1977；Gilbert & Malone, 1995）。我們容易把行為歸因於惡意意圖，而低估了當下表演劇本與公開慶典的情境影響。`
+      },
+      {
+        prompt: `情境二：聽到「奇怪的大人一直貼近」後，大人腦中立刻響起警報，接下來的對話只專注在蒐集危險跡象，忽略了孩子其實沒有提到任何碰觸。`,
+        correct: 0,
+        explanation: `正確答案是「確認性偏誤」（Nickerson, 1998）。一旦心中先有了假設，大腦就會自動挑選支持該假設的片段，漏掉反證或缺少的細節。`
+      },
+      {
+        prompt: `情境三：媽媽睡前對女兒說「謝謝妳告訴我。那個大頭表演很嚇人，媽媽懂」，而不說「那沒什麼好怕的」，主要是為了守護什麼？`,
+        correct: 3,
+        explanation: `正確答案是「心理安全感」（Edmondson, 1999）。只有當孩子確定「說出害怕不會被否定或嘲笑」，未來遇到真正的危險時才敢第一時間求助。`
+      }
+    ];
+
+    const PHRASES = [
+      `我先說我看到的事實，再聽聽你知道的，好嗎？`,
+      `我的理解可能不完整，想先確認一下。`,
+      `可以請你完整說一次孩子的原話嗎？我會認真聽。`,
+      `這可能是誤會，但也可能不是，我們一起查清楚。`,
+      `不管結果如何，孩子的害怕都值得被接住。`
+    ];
+
+    const REFRAME_MATRIX = {
+      '0_state': {
+        tag: `建議轉譯回應 · S（分享事實）＋ A（詢問看法）`,
+        text: `「您這麼著急是因為想保護孩子，這點我完全理解。我先說我全程在現場看到的情況，再請您完整告訴我孩子回到家怎麼描述，我們一起對照照片和活動手冊查清楚。」`,
+        why: `不急著接招指責，而是先肯定對方的保護動機，再把對話引導到「事實」與「孩子的原話」。`
+      },
+      '0_safety': {
+        tag: `建議轉譯回應 · 確認安全＋承諾通報原則`,
+        text: `「孩子會感到害怕一定很不好受。如果孩子有提到任何被碰觸或威脅的事，我們一定會立刻依兒少保護流程通報；現在我們先一起確認她真正經歷了什麼。」`,
+        why: `直接給出「不輕忽、依程序處理」的安全承諾，能迅速安撫家長最深層的焦慮。`
+      },
+      '1_state': {
+        tag: `建議轉譯回應 · 區分事實與感受`,
+        text: `「雖然事後查證那是『老公背老婆』的氣球表演，但在當下對一個四年級孩子來說，突然靠近的大頭人影確實很嚇人。我們可以陪她一起看清楚照片，讓她知道那是假的道具。」`,
+        why: `用客觀真相幫孩子解除恐懼，同時不貶低她的受驚反應。`
+      },
+      '1_safety': {
+        tag: `建議轉譯回應 · 守護心理安全感`,
+        text: `「謝謝妳願意告訴媽媽！那個大頭氣球近看真的很嚇人，換作是我也會嚇一跳。妳願意把害怕的事說出來，是非常勇敢又正確的事。」`,
+        why: `絕不說「那沒什麼」。肯定「願意說出來」的行為本身，保護孩子未來的求助通道。`
+      },
+      '2_state': {
+        tag: `建議轉譯回應 · T（說出理解與試探）`,
+        text: `「依照我在現場的觀察，全班都在公開廣場，我沒有看到任何人碰觸孩子；但我的視角可能有盲點，我們請輔導室一起用溫和的方式和孩子再確認一次，好嗎？」`,
+        why: `主動承認視角可能不完整，既維持專業立場，又展現願意接受檢驗的誠意。`
+      },
+      '2_safety': {
+        tag: `建議轉譯回應 · 雙向接住不對立`,
+        text: `「您剛才聽到那些話一定嚇壞了，我們先不要急著下結論。不管這是不是表演造成的誤會，孩子現在覺得害怕這件事，我們一定要一起好好接住她。」`,
+        why: `把親師雙方從「誰對誰錯」的對立面，拉回「一起照顧孩子感受」的共同目標。`
+      }
+    };
+
+    let currentStateIdx = 0;
+    let showImpulsive = false;
+    let currentQuizIdx = 0;
+    let quizAnswered = false;
+
+    function setPerspectiveMode(mode) {
+      const data = PERSPECTIVE_DATA[mode];
+      if (!data) return;
+
+      const modes = ['child', 'mom', 'truth'];
+      modes.forEach(function(m) {
+        const btn = document.getElementById('btn-mode-' + m);
+        if (btn) {
+          if (m === mode) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      });
+
+      const layerSilhouette = document.getElementById('layer-silhouette');
+      const layerMomOverlay = document.getElementById('layer-mom-overlay');
+      const layerTruth = document.getElementById('layer-truth');
+      const arrowLabel = document.getElementById('svg-arrow-label');
+
+      if (layerSilhouette && layerMomOverlay && layerTruth) {
+        if (mode === 'child') {
+          layerSilhouette.style.display = 'inline';
+          layerMomOverlay.style.display = 'none';
+          layerTruth.style.display = 'none';
+        } else if (mode === 'mom') {
+          layerSilhouette.style.display = 'inline';
+          layerMomOverlay.style.display = 'inline';
+          layerTruth.style.display = 'none';
+        } else {
+          layerSilhouette.style.display = 'none';
+          layerMomOverlay.style.display = 'none';
+          layerTruth.style.display = 'inline';
+        }
+      }
+      if (arrowLabel) arrowLabel.textContent = data.arrowLabel;
+
+      const tagEl = document.getElementById('persp-tag');
+      const headingEl = document.getElementById('persp-heading');
+      const descEl = document.getElementById('persp-desc');
+      const cluesEl = document.getElementById('persp-clues');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (headingEl) headingEl.textContent = data.heading;
+      if (descEl) descEl.textContent = data.desc;
+      if (cluesEl) {
+        cluesEl.innerHTML = '';
+        data.clues.forEach(function(c) {
+          const li = document.createElement('li');
+          li.className = c.alert ? 'clue-item is-alert' : 'clue-item';
+          li.textContent = c.text;
+          cluesEl.appendChild(li);
+        });
+      }
+    }
+
+    function renderStateStep() {
+      const item = STATE_STEPS[currentStateIdx];
+      if (!item) return;
+
+      for (let i = 0; i < STATE_STEPS.length; i++) {
+        const tab = document.getElementById('state-tab-' + i);
+        if (tab) {
+          if (i === currentStateIdx) {
+            tab.classList.add('is-active');
+          } else {
+            tab.classList.remove('is-active');
+          }
+        }
+      }
+
+      const card = document.getElementById('state-speech-card');
+      const badge = document.getElementById('state-badge');
+      const quote = document.getElementById('state-quote');
+      const note = document.getElementById('state-action-note');
+      const whyTitle = document.getElementById('state-why-title');
+      const whyBody = document.getElementById('state-why-body');
+      const compareBtn = document.getElementById('btn-compare-impulse');
+
+      if (card) {
+        if (showImpulsive) {
+          card.classList.add('is-impulsive');
+        } else {
+          card.classList.remove('is-impulsive');
+        }
+      }
+      if (compareBtn) {
+        if (showImpulsive) {
+          compareBtn.classList.add('is-secondary-active');
+          compareBtn.textContent = `返回查看：April 的 STATE 回應`;
+        } else {
+          compareBtn.classList.remove('is-secondary-active');
+          compareBtn.textContent = `切換對照：如果當下衝動反駁`;
+        }
+      }
+      if (badge) {
+        badge.textContent = showImpulsive ? `反面示範 · 防衛性反駁` : item.badge;
+      }
+      if (quote) {
+        quote.textContent = showImpulsive ? item.impulsiveQuote : item.quote;
+      }
+      if (note) {
+        note.textContent = showImpulsive ? item.impulsiveNote : item.note;
+      }
+      if (whyTitle) whyTitle.textContent = item.whyTitle;
+      if (whyBody) whyBody.textContent = item.whyBody;
+
+      const prevBtn = document.getElementById('btn-prev-state');
+      const nextBtn = document.getElementById('btn-next-state');
+      if (prevBtn) prevBtn.disabled = (currentStateIdx === 0);
+      if (nextBtn) nextBtn.disabled = (currentStateIdx === STATE_STEPS.length - 1);
+    }
+
+    function selectStateStep(idx) {
+      if (idx < 0 || idx >= STATE_STEPS.length) return;
+      currentStateIdx = idx;
+      renderStateStep();
+    }
+
+    function stepState(delta) {
+      const next = currentStateIdx + delta;
+      if (next >= 0 && next < STATE_STEPS.length) {
+        currentStateIdx = next;
+        renderStateStep();
+      }
+    }
+
+    function toggleImpulseCompare() {
+      showImpulsive = !showImpulsive;
+      renderStateStep();
+    }
+
+    function renderQuiz() {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      if (!q) return;
+      quizAnswered = false;
+
+      const counter = document.getElementById('quiz-counter');
+      const prompt = document.getElementById('quiz-prompt');
+      const feedback = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('btn-quiz-next');
+      const optionsWrap = document.getElementById('quiz-options-wrap');
+
+      if (counter) counter.textContent = `題目 ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+      if (prompt) prompt.textContent = q.prompt;
+      if (feedback) {
+        feedback.style.display = 'none';
+        feedback.textContent = '';
+      }
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (optionsWrap) {
+        const btns = optionsWrap.querySelectorAll('button');
+        btns.forEach(function(b) {
+          b.classList.remove('is-correct', 'is-wrong');
+          b.disabled = false;
+        });
+      }
+    }
+
+    function answerQuiz(choiceIdx) {
+      if (quizAnswered) return;
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      if (!q) return;
+      quizAnswered = true;
+
+      const optionsWrap = document.getElementById('quiz-options-wrap');
+      const feedback = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      if (optionsWrap) {
+        const btns = optionsWrap.querySelectorAll('button');
+        btns.forEach(function(b, idx) {
+          b.disabled = true;
+          if (idx === q.correct) {
+            b.classList.add('is-correct');
+          } else if (idx === choiceIdx) {
+            b.classList.add('is-wrong');
+          }
+        });
+      }
+
+      if (feedback) {
+        feedback.style.display = 'block';
+        const prefix = (choiceIdx === q.correct) ? `判斷精準：` : `換個角度看看：`;
+        feedback.textContent = prefix + q.explanation;
+      }
+
+      if (nextBtn) {
+        nextBtn.style.display = 'inline-flex';
+        nextBtn.textContent = (currentQuizIdx === QUIZ_QUESTIONS.length - 1) ? `重新練習第一題` : `下一題情境`;
+      }
+    }
+
+    function nextQuiz() {
+      currentQuizIdx = (currentQuizIdx + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+    }
+
+    function copyTextSafe(text, onDone) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function() {
+          onDone(true);
+        }).catch(function() {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        onDone(Boolean(ok));
+      } catch (err) {
+        onDone(false);
+      }
+    }
+
+    function copySinglePhrase(idx, btn) {
+      const phrase = PHRASES[idx];
+      if (!phrase || !btn) return;
+      copyTextSafe(phrase, function(ok) {
+        const statusEl = document.getElementById('copy-global-status');
+        if (ok) {
+          btn.textContent = `已複製`;
+          btn.classList.add('is-secondary-active');
+          if (statusEl) statusEl.textContent = `已複製第 ${idx + 1} 句至剪貼簿。`;
+          setTimeout(function() {
+            btn.textContent = `複製這句`;
+            btn.classList.remove('is-secondary-active');
+          }, 1800);
+        } else {
+          if (statusEl) statusEl.textContent = `目前預覽環境限制自動剪貼簿，請直接選取文字複製。`;
+        }
+      });
+    }
+
+    function copyAllPhrases(btn) {
+      const joined = PHRASES.map(function(p, i) {
+        return `${i + 1}. ${p}`;
+      }).join('\n');
+      copyTextSafe(joined, function(ok) {
+        const statusEl = document.getElementById('copy-global-status');
+        if (ok) {
+          if (btn) btn.textContent = `已複製全部五句`;
+          if (statusEl) statusEl.textContent = `已將五句親師溝通金句完整複製至剪貼簿。`;
+          setTimeout(function() {
+            if (btn) btn.textContent = `一鍵複製全部五句`;
+          }, 2000);
+        } else {
+          if (statusEl) statusEl.textContent = `目前預覽環境限制自動剪貼簿，請直接選取頁面句子複製。`;
+        }
+      });
+    }
+
+    function updateReframer() {
+      const triggerEl = document.getElementById('select-trigger');
+      const goalEl = document.getElementById('select-goal');
+      if (!triggerEl || !goalEl) return;
+
+      const key = `${triggerEl.value}_${goalEl.value}`;
+      const result = REFRAME_MATRIX[key];
+      if (!result) return;
+
+      const tagEl = document.getElementById('reframe-tag');
+      const textEl = document.getElementById('reframe-text');
+      const whyEl = document.getElementById('reframe-why');
+
+      if (tagEl) tagEl.textContent = result.tag;
+      if (textEl) textEl.textContent = result.text;
+      if (whyEl) whyEl.textContent = result.why;
+    }
+
+    // Initialize intersection observer for subtle reveal
+    document.addEventListener('DOMContentLoaded', function() {
+      setPerspectiveMode('child');
+      renderStateStep();
+      renderQuiz();
+      updateReframer();
+
+      const sections = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        sections.forEach(function(sec) { obs.observe(sec); });
+      } else {
+        sections.forEach(function(sec) { sec.classList.add('is-visible'); });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>妳不必拼命成為別人的全世界，才有資格好好活著——寫給 April 的心理療癒書信</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --secondary-container: #e3ebe5;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Data series & Iceberg strata */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-4-soft: #e6edf2;
+      --data-context: #b9ad9c;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Serif TC', 'Crimson Pro', serif;
+      --font-label: 'Noto Serif TC', 'Cormorant Garamond', serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --ink-rule: 1px solid var(--on-surface-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+
+      /* Shared semantic tokens */
+      --positive: #2f4a3a;
+      --warning: #7a581d;
+      --focus: var(--primary);
+
+      /* Narrative type scale (adjusted for Traditional Chinese legibility) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+      padding-block: var(--space-xl) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Centered measure for literary prose */
+    .prose-measure {
+      max-width: 62ch;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    .prose-measure p {
+      margin-block: 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose-measure p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Sonnet treatment 1: Gilt double frame (single honor block at top) */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container-low);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+      letter-spacing: 0.06em;
+    }
+
+    .en-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0 auto var(--space-md);
+      max-width: 24ch;
+      color: var(--on-surface);
+    }
+
+    .hero-title .en-inline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+      padding-inline: var(--space-xs);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+      margin: 0 auto var(--space-lg);
+      line-height: 1.55;
+    }
+
+    /* Contents navigation with middots */
+    .contents-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xs) var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .contents-nav a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-nav a:hover {
+      color: var(--on-primary-container);
+    }
+
+    .middot {
+      color: var(--outline);
+      user-select: none;
+    }
+
+    /* Section typography & Sonnet gilt hairlines */
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .chapter-head {
+      text-align: center;
+      max-width: 56ch;
+      margin-inline: auto;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+      width: 100%;
+    }
+
+    .chapter-numeral {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chapter-lede {
+      margin: var(--space-sm) auto 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+      line-height: 1.5;
+    }
+
+    /* Sonnet treatment 2: Drop cap (max one per major section) */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.1em;
+      line-height: 0.95;
+      padding: 0.06em 0.14em 0 0;
+      color: var(--primary);
+    }
+
+    /* Sonnet treatment 4: Verse block */
+    .verse {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-lg);
+      max-width: 42ch;
+      margin: var(--space-md) auto;
+    }
+
+    .verse-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-lg);
+      max-width: 40ch;
+      margin: var(--space-md) auto;
+    }
+
+    /* Sonnet treatment 3: Ruled key-figure band */
+    .ruled-band {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      text-align: center;
+    }
+
+    .key-figure {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+      padding-inline: var(--space-sm);
+    }
+
+    .key-figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .key-figure-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .key-figure-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 28ch;
+    }
+
+    /* Buttons (Sonnet: square corners, oxblood fill or outline, no shadow) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--secondary-container);
+    }
+
+    /* Interactive Panel 1: Lens Switcher (Work vs Inner Emotion) */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-xl) var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .panel-header {
+      text-align: center;
+      max-width: 52ch;
+      margin: 0 auto var(--space-lg);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .panel-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .lens-stage {
+      max-width: 60ch;
+      margin: var(--space-lg) auto 0;
+      padding: var(--space-lg);
+      background-color: var(--background);
+      border-left: 2px solid var(--primary);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .lens-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .lens-quote {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .lens-body {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Panel 2: Satir Iceberg Explorer */
+    .iceberg-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .iceberg-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .iceberg-svg-wrap {
+      background-color: var(--background);
+      border: var(--gilt-rule-soft);
+      padding: var(--space-md);
+    }
+
+    .iceberg-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .stratum-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .stratum-group:focus-visible {
+      outline: 2px solid var(--primary);
+    }
+
+    .stratum-shape {
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+
+    .stratum-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .stratum-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--gilt-rule-soft);
+      border-left: 3px solid var(--outline-variant);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stratum-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .stratum-btn[aria-selected="true"] {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .stratum-btn-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .stratum-btn-depth {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .stratum-detail {
+      background-color: var(--background);
+      border-top: var(--gilt-rule);
+      padding: var(--space-lg);
+    }
+
+    .stratum-detail-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stratum-detail-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .stratum-detail-text {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .stratum-detail-reframe {
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Feeling resonance chips */
+    .feelings-check {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--gilt-rule-soft);
+      text-align: center;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .tag-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background-color: transparent;
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tag-btn:hover {
+      background-color: var(--secondary-container);
+    }
+
+    .tag-btn[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .feeling-feedback {
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      text-align: left;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Panel 3: Existential Questions Strip-Away */
+    .existential-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--gilt-rule);
+    }
+
+    .existential-item {
+      border-bottom: var(--gilt-rule-soft);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .existential-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .existential-answer {
+      grid-column: 1 / -1;
+      background-color: var(--background);
+      border-left: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .existential-answer strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .existential-summary {
+      margin-top: var(--space-lg);
+      text-align: center;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-block: var(--gilt-rule-soft);
+    }
+
+    /* Two-column contrast table / comparison for Healthy Love & Independence */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-lg);
+    }
+
+    .comparison-col {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline-variant);
+    }
+
+    .comparison-col.is-affirm {
+      border-left-color: var(--secondary);
+    }
+
+    .comparison-col.is-release {
+      border-left-color: var(--primary);
+    }
+
+    .comparison-col h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .comparison-col ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface-variant);
+    }
+
+    .comparison-col li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Companion cards (Cat, Dog, Plant, Friend/Therapist) */
+    .companion-stage {
+      max-width: 58ch;
+      margin: var(--space-md) auto 0;
+      padding: var(--space-lg);
+      background-color: var(--background);
+      border-block: var(--gilt-rule-soft);
+      text-align: left;
+    }
+
+    .companion-note-rule {
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--gilt-rule-soft);
+    }
+
+    /* Closing Reflection Workspace */
+    .reflection-box {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .field-group {
+      max-width: 58ch;
+      margin: var(--space-lg) auto;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .sonnet-textarea {
+      width: 100%;
+      min-height: 128px;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: none;
+      border-bottom: var(--ink-rule);
+      border-top: var(--gilt-rule-soft);
+      resize: vertical;
+      line-height: 1.7;
+      color: var(--on-surface);
+      transition: border-bottom-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sonnet-textarea:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-bottom-color: var(--primary);
+    }
+
+    .status-line {
+      text-align: center;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.5em;
+      margin-top: var(--space-sm);
+    }
+
+    .colophon {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      max-width: 60ch;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding-block: var(--space-md) var(--space-2xl);
+      }
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-xl);
+      }
+      .gilt-frame {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .interactive-panel,
+      .reflection-box {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .existential-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- Opening Letterhead: Single Gilt Double Frame -->
+      <header class="gilt-frame">
+        <p class="kicker"><span class="en-kicker">A Letter on Self-Worth &amp; Tenderness</span></p>
+        <h1 class="hero-title">妳不必拼命成為別人的全世界，才有資格好好活著——寫給努力了很久，卻忘了疼惜自己的 <span class="en-inline">April</span></h1>
+        <p class="hero-subtitle">一份結合薩提爾冰山理論、存在主義心理學與自我慈悲的互動閱讀筆記——陪妳在安靜下來的房間裡，慢慢把自己接回來。</p>
+
+        <nav class="contents-nav" aria-label="章節目錄">
+          <a href="#ch-silence">序・分手後的安靜</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-busy">壹・忙碌與孤單</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-teacher">貳・課堂裡的付出</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-iceberg">參・薩提爾冰山</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-existential">肆・當掌聲停下</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-mirror">伍・界線與支援</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#ch-closing">陸・留給自己的信</a>
+        </nav>
+      </header>
+
+      <!-- Prologue: The Silence After Breakup -->
+      <section id="ch-silence" class="chapter" aria-labelledby="h-silence">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Prologue · 序章</span>
+          <h2 id="h-silence" class="chapter-title">失去的不只是一個人，還有無處安放的未來</h2>
+        </div>
+
+        <div class="prose-measure">
+          <p class="drop-cap">親愛的 April：不知道妳最近過得好不好？分手後的房間，似乎比以前安靜了許多。手機沒有再跳出熟悉的訊息，晚餐少了一個可以分享的人，睡前也少了一句習慣性的晚安。</p>
+          <p>最難過的，或許不是那個人真的離開了，而是那些曾經認真想像過的未來，突然不知道該放在哪裡。妳失去的不只是一段感情，還有習慣、期待、安全感，以及那個曾經相信自己會被好好珍惜的自己。</p>
+          <p>有時候，明明已經很累了，卻還是忍不住拿起手機看看。彷彿只要螢幕亮起來，一切就能重新開始。可是，親愛的 April，有些故事不是重新整理聊天室，就能重新開始的。</p>
+        </div>
+
+        <blockquote class="verse">
+          有些離別，需要的不是等待對方回頭，而是慢慢把自己接回來。
+        </blockquote>
+      </section>
+
+      <!-- Chapter 1: Overwork & The Unruly Employee Named Loneliness -->
+      <section id="ch-busy" class="chapter" aria-labelledby="h-busy">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Chapter I · 壹</span>
+          <h2 id="h-busy" class="chapter-title">就算忙到極限，孤單也不會自動離職</h2>
+          <p class="chapter-lede">當忙碌成了盾牌，妳是真的熱愛工作，還是害怕一停下來，情緒就會湧上來？</p>
+        </div>
+
+        <div class="prose-measure">
+          <p class="drop-cap">我知道，妳一直都很努力。努力工作、努力存錢、努力讓自己變得更好。妳接下額外的工作，追求經濟上的安全感，希望自己有能力照顧自己，也希望有一天，能夠不再為生活擔心。</p>
+          <p>或許妳心裡偷偷相信，只要工作夠努力、收入夠高、能力夠好，就能讓自己變得不可取代。甚至覺得，只要忙到某個程度，孤單大概就會自動離職。</p>
+          <p>可惜，孤單這個員工非常難纏。不但沒有離職意願，還經常在半夜加班，完全不接受人事部門的勸退。</p>
+        </div>
+
+        <!-- Interactive Anchor 1: Lens Switcher -->
+        <div class="interactive-panel" aria-label="忙碌背後的兩種視角切換">
+          <div class="panel-header">
+            <h3 class="panel-title">停下來聽一聽：妳為何一直往前衝？</h3>
+            <p class="panel-desc">切換兩種視角，看見「努力追求安全感」與「用忙碌逃避安靜」之間的界線。</p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="選擇檢視視角">
+            <button type="button" class="btn btn-secondary" id="lens-btn-effort" aria-pressed="true" onclick="setLensMode('effort')">
+              外在信念｜努力變得不可取代
+            </button>
+            <button type="button" class="btn btn-secondary" id="lens-btn-pause" aria-pressed="false" onclick="setLensMode('pause')">
+              內在對話｜當工作突然安靜下來
+            </button>
+          </div>
+
+          <div class="lens-stage" id="lens-stage" aria-live="polite">
+            <span class="lens-tag" id="lens-tag">表面敘事</span>
+            <p class="lens-quote" id="lens-quote">只要工作夠努力、收入夠高、能力夠好，就能照顧好自己，甚至讓孤單自動離職。</p>
+            <p class="lens-body" id="lens-body">努力本身沒有錯，追求財富也沒有錯。擁有經濟上的安全感，確實能讓生活更有底氣。</p>
+          </div>
+        </div>
+
+        <blockquote class="verse">
+          別讓忙碌成為逃避自己的唯一方式。妳不需要用一張漂亮的薪資單，證明自己值得被珍惜。
+        </blockquote>
+      </section>
+
+      <!-- Chapter 2: The Elementary Teacher's Passion & Asymmetric Expectations -->
+      <section id="ch-teacher" class="chapter" aria-labelledby="h-teacher">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Chapter II · 貳</span>
+          <h2 id="h-teacher" class="chapter-title">教學能帶來意義，但學生無法填補老師的孤單</h2>
+          <p class="chapter-lede">當全心準備的課堂遇見只記掛著下課鐘聲與雞腿的孩子，這不是妳不夠好。</p>
+        </div>
+
+        <div class="prose-measure">
+          <p class="drop-cap">我也知道，妳是一位很有熱情的小學老師。妳願意付出時間、耐心與關心，希望學生能夠感受到妳的用心。可是，小朋友畢竟是小朋友。</p>
+          <p>孩子還在學習如何理解別人的感受，也還沒有足夠成熟的能力，隨時回應大人的情緒期待。妳可以愛學生，也可以從教學中得到成就感；但請記得，妳也是一個需要被照顧的人。</p>
+        </div>
+
+        <!-- Ruled Key Figures: Classroom Reality Contrast -->
+        <div class="ruled-band" aria-label="教室裡的期待落差對照">
+          <div class="key-figure">
+            <span class="key-figure-label">教師的用心付出</span>
+            <span class="key-figure-value">精心準備的一堂課</span>
+            <span class="key-figure-caption">孩子的注意力：往往只記得下課鐘聲何時響起。</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure-label">日復一日的關懷</span>
+            <span class="key-figure-value">苦口婆心的提醒</span>
+            <span class="key-figure-caption">孩子的世界：心裡只想著今天營養午餐有沒有雞腿。</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure-label">渴望被看見的回饋</span>
+            <span class="key-figure-value">期待聽見一句謝謝</span>
+            <span class="key-figure-caption">孩子的日常：他可能連自己的鉛筆盒都還找不到。</span>
+          </div>
+        </div>
+
+        <blockquote class="verse">
+          教學可以帶來生命的意義，但學生不需要負責填補老師心裡的孤單。
+        </blockquote>
+      </section>
+
+      <!-- Chapter 3: Satir Iceberg Model (Interactive SVG & Self-Check) -->
+      <section id="ch-iceberg" class="chapter" aria-labelledby="h-iceberg">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Chapter III · 參</span>
+          <h2 id="h-iceberg" class="chapter-title">潛入心理學的冰山：水面下渴望被理解的自己</h2>
+          <p class="chapter-lede">薩提爾冰山理論告訴我們，表面上那個努力、能幹、總是笑著的 April，只是露出水面的一小部分。</p>
+        </div>
+
+        <div class="interactive-panel" aria-label="薩提爾冰山理論互動探索">
+          <div class="iceberg-layout">
+            <!-- Left: Bespoke Editorial SVG Satir Iceberg -->
+            <div class="iceberg-svg-wrap">
+              <svg class="iceberg-svg" viewBox="0 0 420 460" role="img" aria-label="薩提爾冰山分層圖示：點選水面之上、感受、恐懼信念、渴望或最深處的自我">
+                <!-- Sky above waterline -->
+                <rect x="0" y="0" width="420" height="120" fill="var(--surface-container-low)"></rect>
+                <!-- Deep ocean below waterline -->
+                <rect x="0" y="120" width="420" height="340" fill="var(--data-4-soft)"></rect>
+
+                <!-- Depth guide lines -->
+                <line x1="20" y1="200" x2="400" y2="200" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1"></line>
+                <line x1="20" y1="280" x2="400" y2="280" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1"></line>
+                <line x1="20" y1="360" x2="400" y2="360" stroke="var(--outline-variant)" stroke-dasharray="3 4" stroke-width="1"></line>
+
+                <!-- Waterline -->
+                <line x1="12" y1="120" x2="408" y2="120" stroke="var(--outline)" stroke-width="2"></line>
+                <text x="20" y="110" font-size="11" font-weight="600" fill="var(--outline)">水面線 · WATERLINE</text>
+
+                <!-- Stratum 1: Above Water (Behavior) -->
+                <g class="stratum-group" id="svg-stratum-behavior" tabindex="0" role="button" aria-label="水面之上：外在行為" onclick="selectIcebergLayer('behavior')" onkeydown="handleStratumKey(event, 'behavior')">
+                  <polygon class="stratum-shape" points="210,24 142,120 278,120" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></polygon>
+                  <text x="210" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="var(--on-surface)">外在行為</text>
+                  <text x="210" y="102" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">努力・能幹・微笑</text>
+                </g>
+
+                <!-- Stratum 2: Feelings -->
+                <g class="stratum-group" id="svg-stratum-feelings" tabindex="0" role="button" aria-label="淺層水域：內在感受" onclick="selectIcebergLayer('feelings')" onkeydown="handleStratumKey(event, 'feelings')">
+                  <polygon class="stratum-shape" points="142,120 278,120 314,200 106,200" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5"></polygon>
+                  <text x="210" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="var(--on-surface)">內在感受</text>
+                  <text x="210" y="176" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">孤單・失望・害怕被拒絕</text>
+                </g>
+
+                <!-- Stratum 3: Beliefs & Fears -->
+                <g class="stratum-group" id="svg-stratum-beliefs" tabindex="0" role="button" aria-label="中層水域：恐懼與自我懷疑" onclick="selectIcebergLayer('beliefs')" onkeydown="handleStratumKey(event, 'beliefs')">
+                  <polygon class="stratum-shape" points="106,200 314,200 342,280 78,280" fill="var(--surface-container-high)" stroke="var(--data-4)" stroke-width="1.5"></polygon>
+                  <text x="210" y="236" text-anchor="middle" font-size="13" font-weight="600" fill="var(--on-surface)">恐懼與信念</text>
+                  <text x="210" y="256" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">「是不是我還不夠好？」</text>
+                </g>
+
+                <!-- Stratum 4: Yearnings -->
+                <g class="stratum-group" id="svg-stratum-yearnings" tabindex="0" role="button" aria-label="深層水域：渴望被愛與陪伴" onclick="selectIcebergLayer('yearnings')" onkeydown="handleStratumKey(event, 'yearnings')">
+                  <polygon class="stratum-shape" points="78,280 342,280 292,360 128,360" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"></polygon>
+                  <text x="210" y="316" text-anchor="middle" font-size="13" font-weight="600" fill="var(--secondary)">人性的渴望</text>
+                  <text x="210" y="336" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">想被愛・被理解・有陪伴</text>
+                </g>
+
+                <!-- Stratum 5: Self (Core) -->
+                <g class="stratum-group" id="svg-stratum-self" tabindex="0" role="button" aria-label="冰山最深處：真實的自我" onclick="selectIcebergLayer('self')" onkeydown="handleStratumKey(event, 'self')">
+                  <polygon class="stratum-shape" points="128,360 292,360 210,438" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></polygon>
+                  <text x="210" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">自我</text>
+                  <text x="210" y="410" text-anchor="middle" font-size="10.5" fill="var(--on-primary-container)">與生俱來的尊嚴與價值</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Right: Layer Selector & Detail View (Spatial Contiguity) -->
+            <div>
+              <div class="stratum-tabs" role="tablist" aria-label="冰山層級選擇">
+                <button type="button" class="stratum-btn" role="tab" id="tab-behavior" aria-selected="false" onclick="selectIcebergLayer('behavior')">
+                  <span class="stratum-btn-name">一、水面之上｜外在行為</span>
+                  <span class="stratum-btn-depth">他人看見的妳</span>
+                </button>
+                <button type="button" class="stratum-btn" role="tab" id="tab-feelings" aria-selected="false" onclick="selectIcebergLayer('feelings')">
+                  <span class="stratum-btn-name">二、淺層水域｜真實感受</span>
+                  <span class="stratum-btn-depth">靜下來後浮現</span>
+                </button>
+                <button type="button" class="stratum-btn" role="tab" id="tab-beliefs" aria-selected="false" onclick="selectIcebergLayer('beliefs')">
+                  <span class="stratum-btn-name">三、中層水域｜恐懼與信念</span>
+                  <span class="stratum-btn-depth">害怕不再被需要</span>
+                </button>
+                <button type="button" class="stratum-btn" role="tab" id="tab-yearnings" aria-selected="false" onclick="selectIcebergLayer('yearnings')">
+                  <span class="stratum-btn-name">四、深層水域｜真實的渴望</span>
+                  <span class="stratum-btn-depth">最自然的需求</span>
+                </button>
+                <button type="button" class="stratum-btn" role="tab" id="tab-self" aria-selected="true" onclick="selectIcebergLayer('self')">
+                  <span class="stratum-btn-name">五、冰山最深處｜自我</span>
+                  <span class="stratum-btn-depth">無條件的價值</span>
+                </button>
+              </div>
+
+              <div class="stratum-detail" id="stratum-detail" aria-live="polite">
+                <div class="stratum-detail-label" id="stratum-label">冰山最深處</div>
+                <h3 class="stratum-detail-title" id="stratum-title">自我：不需要成績換取的存在價值</h3>
+                <p class="stratum-detail-text" id="stratum-text">冰山最深處，還有一個重要的部分：自我。那是妳與生俱來的尊嚴、獨特性，以及不需要靠任何成績換取的存在價值。</p>
+                <p class="stratum-detail-reframe" id="stratum-reframe">想被愛不是缺點，想被理解不是貪心，想有人陪伴也不是錯誤——那是人與人之間很自然的渴望。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Emotion Check-In beneath the Iceberg -->
+          <div class="feelings-check">
+            <h3 class="panel-title">此刻水面下的妳，正在經歷哪一種心情？</h3>
+            <p class="panel-desc">點選一句貼近現在狀態的感受，讓這封信替妳接住它。</p>
+
+            <div class="tag-cloud" role="group" aria-label="水面下的感受選擇">
+              <button type="button" class="tag-btn" id="feel-useful" aria-pressed="false" onclick="toggleFeeling('useful')">習慣當一個「有用的人」</button>
+              <button type="button" class="tag-btn" id="feel-hug" aria-pressed="false" onclick="toggleFeeling('hug')">羞於承認自己渴望擁抱</button>
+              <button type="button" class="tag-btn" id="feel-enough" aria-pressed="false" onclick="toggleFeeling('enough')">小聲懷疑「是不是我還不夠好」</button>
+              <button type="button" class="tag-btn" id="feel-lonely" aria-pressed="false" onclick="toggleFeeling('lonely')">深夜安靜時的孤單與失望</button>
+            </div>
+
+            <div class="feeling-feedback" id="feeling-feedback" aria-live="polite">
+              選取上方任何一種感受，看看這座冰山想對妳說的話。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Existential Psychology (Four Questions Strip-Away) -->
+      <section id="ch-existential" class="chapter" aria-labelledby="h-existential">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Chapter IV · 肆</span>
+          <h2 id="h-existential" class="chapter-title">當沒有人鼓掌時，妳是誰？</h2>
+          <p class="chapter-lede">存在主義心理學告訴我們：人生的意義不是別人頒發的證書，而是在不確定的生活裡，透過選擇一點一滴創造出來的。</p>
+        </div>
+
+        <div class="interactive-panel" aria-label="存在主義四問互動反思">
+          <div class="panel-header">
+            <h3 class="panel-title">輕輕卸下四張外在的「合格印章」</h3>
+            <p class="panel-desc">試著逐一回應書信裡的四個問題，看看當外在回饋暫時缺席時，留下來的究竟是什麼。</p>
+          </div>
+
+          <div class="existential-list">
+            <div class="existential-item">
+              <p class="existential-question">一、當沒有人鼓掌時，妳是誰？</p>
+              <button type="button" class="btn btn-secondary" id="stamp-btn-0" aria-expanded="false" onclick="toggleStamp(0)">卸下這張印章</button>
+              <div class="existential-answer hidden" id="stamp-ans-0">
+                <strong>妳不需要每天閃閃發亮，或獲得滿堂喝采，才值得被這個世界溫柔以待。</strong>沒有掌聲的時刻，妳依然是完整的自己。
+              </div>
+            </div>
+
+            <div class="existential-item">
+              <p class="existential-question">二、當男朋友不再回訊息時，妳是誰？</p>
+              <button type="button" class="btn btn-secondary" id="stamp-btn-1" aria-expanded="false" onclick="toggleStamp(1)">卸下這張印章</button>
+              <div class="existential-answer hidden" id="stamp-ans-1">
+                <strong>妳不是某段關係的附屬品，也不必用對方的愛為人生蓋上合格印章。</strong>有些人陪我們走一段路，最後沒到終點，不代表走在路上的妳不值得被愛。
+              </div>
+            </div>
+
+            <div class="existential-item">
+              <p class="existential-question">三、當學生忘了說謝謝時，妳是誰？</p>
+              <button type="button" class="btn btn-secondary" id="stamp-btn-2" aria-expanded="false" onclick="toggleStamp(2)">卸下這張印章</button>
+              <div class="existential-answer hidden" id="stamp-ans-2">
+                <strong>妳是一位用心且有熱情的老師，同時更是一個需要被照顧的人。</strong>妳可以選擇教書、旅行、追求財富、談戀愛，也可以暫時什麼都不想做。
+              </div>
+            </div>
+
+            <div class="existential-item">
+              <p class="existential-question">四、當原生家庭無法提供妳期待的溫暖時，妳又是誰？</p>
+              <button type="button" class="btn btn-secondary" id="stamp-btn-3" aria-expanded="false" onclick="toggleStamp(3)">卸下這張印章</button>
+              <div class="existential-answer hidden" id="stamp-ans-3">
+                <strong>親愛的 April，妳就是妳。</strong>妳就在這裡，就在此刻。妳的存在，本身就有意義——不必成為誰的全世界，才能證明自己值得存在。
+              </div>
+            </div>
+          </div>
+
+          <div class="existential-summary" id="existential-summary" aria-live="polite">
+            已放下 0 / 4 張外在條件印章
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Healthy Relationships, The Mirror & Support Ecosystem -->
+      <section id="ch-mirror" class="chapter" aria-labelledby="h-mirror">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Chapter V · 伍</span>
+          <h2 id="h-mirror" class="chapter-title">愛不是考不完的試，獨立也不是把一切吞下去</h2>
+          <p class="chapter-lede">站在鏡子前，看看那個受過傷卻依然相信溫柔的女孩；也記得，真實的連結能陪妳走過。</p>
+        </div>
+
+        <div class="prose-measure">
+          <p class="drop-cap">我不是要妳從此不再需要愛情。愛情很美好——有人分享早餐、有人記得妳喜歡的東西、有人在疲憊時給妳一個擁抱，都是生命裡很珍貴的幸福。只是，愛不應該變成一場永遠考不完的考試。有時候，關係的結束，反而是讓我們重新認識自己的機會。</p>
+          <p>找一天，請妳站在鏡子前，好好看看自己：看看那個曾經為了學生忙得團團轉的老師、那個失戀後依然努力生活的女孩、那個曾經受過傷，卻仍然願意相信世界有溫柔的人。妳不必急著微笑，也不必立刻告訴自己一切都會好起來。如果眼眶紅了，就讓眼淚流下來；如果今天什麼都不想做，就允許自己休息。</p>
+        </div>
+
+        <div class="comparison-grid" aria-label="關係與獨立的界線對照">
+          <div class="comparison-col is-release">
+            <h3>需要放下的舊信念</h3>
+            <ul>
+              <li>以為愛是一場需要不斷付出、不斷退讓的考試</li>
+              <li>急著把眼淚擦乾，逼自己每天都必須閃閃發亮</li>
+              <li>以為「獨立」就是所有委屈與壓力都自己吞下去</li>
+            </ul>
+          </div>
+          <div class="comparison-col is-affirm">
+            <h3>值得練習的新界線</h3>
+            <ul>
+              <li>健康的關係需要雙方努力，以及界線、尊重與相互照顧</li>
+              <li>想哭就哭、想休息就休息，允許自己不完美</li>
+              <li>真正的獨立是能照顧自己，也願意在需要時伸出手接受幫助</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Companions vs Human Support -->
+        <div class="interactive-panel" aria-label="生活中的溫柔陪伴與真實人際支持">
+          <div class="panel-header">
+            <h3 class="panel-title">不要一個人承擔所有事情：生活中的溫柔支援</h3>
+            <p class="panel-desc">點選不同陪伴，讀讀這封信裡為妳留下的小小提醒。</p>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="選擇陪伴對象">
+            <button type="button" class="btn btn-secondary" id="comp-btn-human" aria-pressed="true" onclick="selectCompanion('human')">朋友與心理師</button>
+            <button type="button" class="btn btn-secondary" id="comp-btn-cat" aria-pressed="false" onclick="selectCompanion('cat')">一隻貓咪</button>
+            <button type="button" class="btn btn-secondary" id="comp-btn-dog" aria-pressed="false" onclick="selectCompanion('dog')">一隻狗狗</button>
+            <button type="button" class="btn btn-secondary" id="comp-btn-plant" aria-pressed="false" onclick="selectCompanion('plant')">一盆植物</button>
+          </div>
+
+          <div class="companion-stage" id="companion-stage" aria-live="polite">
+            <strong id="comp-title">真實的人際支持：信任的朋友與心理師</strong>
+            <p id="comp-text">找一位真正信任的朋友聊聊天、約一頓飯，或者在需要時尋求心理師的協助。這不是軟弱，而是成熟地照顧自己。</p>
+            <p class="companion-note-rule" id="comp-rule">提醒：貓咪、狗狗、植物和日記都很好，但它們不能完全取代真實的人際支持。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 6 & Closing Interactive Keep-Sake -->
+      <section id="ch-closing" class="chapter" aria-labelledby="h-closing">
+        <div class="chapter-head">
+          <span class="chapter-numeral">Epilogue · 陸</span>
+          <h2 id="h-closing" class="chapter-title">人生不是一場永無止境的面試</h2>
+          <p class="chapter-lede">妳不是因為被愛，才值得存在；而是因為妳本來就值得被愛，所以可以自由地選擇如何去愛。</p>
+        </div>
+
+        <div class="prose-measure">
+          <p class="drop-cap">最後，我想把這封信留給妳。親愛的 April：妳不需要每一天都表現優秀，不需要每一段關係都得到圓滿，也不需要讓所有人都喜歡妳。有時候，妳只是需要好好吃一頓飯、睡一場安穩的覺，然後在某個平凡的早晨，重新感受到陽光。</p>
+          <p>妳不必急著成為誰的幸福。先好好陪伴自己，走過這段不容易的日子。想哭的時候，就哭吧；想休息的時候，就休息吧；想重新相信愛情的時候，也不必害怕。妳不需要永遠微笑，也不必永遠堅強——因為即使在最黯淡的日子裡，妳依然值得被愛。</p>
+        </div>
+
+        <blockquote class="verse-en">
+          Keep smiling when you can.<br>
+          Keep shining in your own way.<br>
+          And remember: You are already enough.
+        </blockquote>
+
+        <!-- Interactive Closing Prompt & Persistent Notebook -->
+        <div class="reflection-box" aria-label="給自己的溫柔書寫區">
+          <div class="panel-header">
+            <h3 class="panel-title">如果有一天，妳不再需要向任何人證明自己的價值，妳最想怎麼好好愛自己？</h3>
+            <p class="panel-desc">挑選幾個今天想先送給自己的微小照顧，或寫下一段只屬於妳的備忘錄（內容會安全保存在本頁筆記中）。</p>
+          </div>
+
+          <div class="tag-cloud" role="group" aria-label="今天想送給自己的溫柔行動">
+            <button type="button" class="tag-btn" id="care-meal" aria-pressed="false" onclick="toggleCareAction('meal')">好好吃一頓飯</button>
+            <button type="button" class="tag-btn" id="care-sleep" aria-pressed="false" onclick="toggleCareAction('sleep')">睡一場安穩的覺</button>
+            <button type="button" class="tag-btn" id="care-rest" aria-pressed="false" onclick="toggleCareAction('rest')">允許自己今天什麼都不做</button>
+            <button type="button" class="tag-btn" id="care-friend" aria-pressed="false" onclick="toggleCareAction('friend')">約信任的朋友聊聊或吃頓飯</button>
+            <button type="button" class="tag-btn" id="care-mirror" aria-pressed="false" onclick="toggleCareAction('mirror')">在鏡子前接納流淚的自己</button>
+            <button type="button" class="tag-btn" id="care-sun" aria-pressed="false" onclick="toggleCareAction('sun')">在平凡早晨重新感受陽光</button>
+          </div>
+
+          <div class="field-group">
+            <label for="personal-note" class="field-label">寫給自己的溫柔備忘錄</label>
+            <span class="field-hint">尚未書寫任何文字也沒關係——當妳準備好了，可以在這裡留下一句不需要向誰交代的話。</span>
+            <textarea id="personal-note" class="sonnet-textarea" placeholder="例如：今天下課後不接額外的工作，去吃一碗熱呼呼的晚餐，早點休息……" oninput="handleNoteInput(this.value)"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="downloadKeepsake()">下載這份溫柔書籤 (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetNotes(this)">清空我的紀錄</button>
+          </div>
+
+          <p class="status-line" id="save-status" aria-live="polite">準備就緒——妳的選擇與書寫會自動保存於此頁。</p>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>內容取材與改寫自：槑喆醫師〈妳不必拼命成為別人的全世界，才有資格好好活著——寫給努力了很久，卻忘了疼惜自己的 April〉。</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LENS_DATA = {
+      effort: {
+        tag: `表面敘事 · 努力與經濟安全感`,
+        quote: `「只要工作夠努力、收入夠高、能力夠好，就能讓自己變得不可取代，孤單大概就會自動離職。」`,
+        body: `努力本身沒有錯，追求財富也沒有錯。只是，別讓忙碌成為逃避自己的唯一方式。妳不需要用一張漂亮的薪資單，證明自己值得被珍惜。`
+      },
+      pause: {
+        tag: `深層提問 · 當工作突然安靜下來`,
+        quote: `「妳是真的熱愛工作，還是有時候，只是不敢停下來？」`,
+        body: `因為一旦停下來，那些沒有被好好安放的情緒，就會一個接一個跑出來。孤單這個員工非常難纏——不但沒有離職意願，還經常在半夜加班，完全不接受人事部門的勸退。`
+      }
+    };
+
+    const ICEBERG_DATA = {
+      behavior: {
+        label: `水面之上 · 行為層`,
+        title: `外在行為：努力、熱情、能幹、總是笑著的 April`,
+        text: `薩提爾冰山理論告訴我們，一個人表面上的行為，往往只是內在世界露出水面的一小部分。外人看見的，總是那個把班級照顧好、努力存錢、從不喊累的妳。`,
+        reframe: `水面上越是撐起完美的微笑，水面下就越需要有人溫柔地聽妳說一句：「辛苦了。」`
+      },
+      feelings: {
+        label: `淺層水域 · 感受層`,
+        title: `真實感受：孤單、失望、害怕被拒絕的心情`,
+        text: `當手機不再亮起、學生忘了說謝謝、房間安靜下來時，水面下那些沒被好好安放的孤單與失落，就會輕輕浮現。`,
+        reframe: `感覺到難過與失落，代表妳真實地愛過、用心過，並不是因為妳脆弱。`
+      },
+      beliefs: {
+        label: `中層水域 · 恐懼與信念`,
+        title: `內在聲音：「是不是我還不夠好？」`,
+        text: `水面下可能有一個很小聲的自己，不斷問著「是不是我還不夠好？」。妳可能習慣當一個有用的人，害怕自己不再有用，就不再被需要；甚至羞於承認自己渴望擁抱。`,
+        reframe: `妳不必靠「一直很有用」來換取被愛的資格，也不必為自己渴望擁抱而感到羞愧。`
+      },
+      yearnings: {
+        label: `深層水域 · 渴望層`,
+        title: `人性的渴望：想被愛、被理解、有人陪伴`,
+        text: `親愛的，想被愛不是缺點，想被理解不是貪心，想有人陪伴，也不是一種需要被糾正的錯誤。`,
+        reframe: `那是身為人與人之間最自然、也最正當的渴望。`
+      },
+      self: {
+        label: `冰山最深處 · 自我`,
+        title: `自我：不需要成績換取的存在價值`,
+        text: `冰山最深處，還有一個重要的部分：自我。那是妳與生俱來的尊嚴、獨特性，以及不需要靠任何成績換取的存在價值。`,
+        reframe: `妳不是因為被愛，才值得存在；而是因為妳本來就值得被愛，所以妳可以自由地選擇如何去愛。`
+      }
+    };
+
+    const FEELING_RESPONSES = {
+      useful: `如果妳習慣靠「當一個有用的人」來換取安全感——請記得，當妳停下忙碌、什麼都不做的時候，妳依然值得被珍惜，不需要靠薪資單或付出程度證明自己。`,
+      hug: `如果妳羞於承認自己渴望擁抱，甚至責怪自己怎麼這麼脆弱——請放心，想被愛不是缺點，想被理解不是貪心，想有人陪伴是人很自然的渴望。`,
+      enough: `當心裡很小聲問著「是不是我還不夠好？」——這不是妳不夠好。無論是還沒成熟的孩子，或是沒有走到終點的關係，都不應該用來丈量妳的價值。`,
+      lonely: `如果深夜的安靜讓孤單與失望浮現——如果眼眶紅了，就讓眼淚流下來吧。有些離別，需要的不是等待對方回頭，而是慢慢把自己接回來。`
+    };
+
+    const COMPANION_DATA = {
+      human: {
+        title: `真實的人際支持：信任的朋友與心理師`,
+        text: `找一位真正信任的朋友聊聊天、約一頓飯，或者在需要時尋求心理師的協助。真正的獨立，不是什麼事情都自己吞下去；而是知道自己有能力照顧自己，也願意在需要時伸出手，接受別人的幫助。`,
+        rule: `核心提醒：在最難熬的日子裡，允許自己被懂妳的人好好接住。`
+      },
+      cat: {
+        title: `安靜陪伴：一隻願意坐在旁邊的貓咪`,
+        text: `如果有一隻貓願意坐在旁邊聽妳說話，那也很好——雖然牠可能聽到一半就開始專心舔毛，用貓咪特有的節奏陪妳度過安靜的夜晚。`,
+        rule: `溫柔提醒：貓咪、狗狗、植物和日記，都不能完全取代真實的人際支持。`
+      },
+      dog: {
+        title: `熱烈迎接：一隻像中了樂透一樣興奮的狗狗`,
+        text: `如果有一隻狗每天看見妳回家，都像中了樂透一樣興奮地搖尾巴，那更好——牠總會提醒妳，妳的歸來本身就是一件值得歡呼的事。`,
+        rule: `溫柔提醒：貓咪、狗狗、植物和日記，都不能完全取代真實的人際支持。`
+      },
+      plant: {
+        title: `日常微光：一盆安靜長大的植物`,
+        text: `甚至可以養一盆植物，看看它每天按照自己的速度安靜地長大。在不需要急著交出成績的日子裡，它會陪妳練習把時間慢下來。`,
+        rule: `溫柔提醒：貓咪、狗狗、植物和日記，都不能完全取代真實的人際支持。`
+      }
+    };
+
+    const CARE_LABELS = {
+      meal: `好好吃一頓飯`,
+      sleep: `睡一場安穩的覺`,
+      rest: `允許自己今天什麼都不做`,
+      friend: `約信任的朋友聊聊或吃頓飯`,
+      mirror: `在鏡子前接納流淚的自己`,
+      sun: `在平凡早晨重新感受陽光`
+    };
+
+    const appState = {
+      lensMode: `effort`,
+      icebergLayer: `self`,
+      selectedFeelings: [],
+      releasedStamps: [false, false, false, false],
+      selectedCompanion: `human`,
+      chosenCareActions: [],
+      personalNote: ``
+    };
+
+    let saveTimer = null;
+
+    function setLensMode(mode) {
+      if (!LENS_DATA[mode]) return;
+      appState.lensMode = mode;
+      renderLens();
+      scheduleSave();
+    }
+
+    function renderLens() {
+      const data = LENS_DATA[appState.lensMode];
+      const tagEl = document.getElementById('lens-tag');
+      const quoteEl = document.getElementById('lens-quote');
+      const bodyEl = document.getElementById('lens-body');
+      const btnEffort = document.getElementById('lens-btn-effort');
+      const btnPause = document.getElementById('lens-btn-pause');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (quoteEl) quoteEl.textContent = data.quote;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (btnEffort) btnEffort.setAttribute('aria-pressed', appState.lensMode === 'effort' ? 'true' : 'false');
+      if (btnPause) btnPause.setAttribute('aria-pressed', appState.lensMode === 'pause' ? 'true' : 'false');
+    }
+
+    function handleStratumKey(event, layer) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectIcebergLayer(layer);
+      }
+    }
+
+    function selectIcebergLayer(layer) {
+      if (!ICEBERG_DATA[layer]) return;
+      appState.icebergLayer = layer;
+      renderIceberg();
+      scheduleSave();
+    }
+
+    function renderIceberg() {
+      const layers = ['behavior', 'feelings', 'beliefs', 'yearnings', 'self'];
+      layers.forEach(function(layerKey) {
+        const tab = document.getElementById('tab-' + layerKey);
+        const svgGroup = document.getElementById('svg-stratum-' + layerKey);
+        const isActive = appState.icebergLayer === layerKey;
+        if (tab) {
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (svgGroup) {
+          svgGroup.style.opacity = isActive ? '1' : '0.68';
+          const shape = svgGroup.querySelector('.stratum-shape');
+          if (shape) {
+            shape.setAttribute('stroke-width', isActive ? '2.5' : '1.2');
+          }
+        }
+      });
+
+      const info = ICEBERG_DATA[appState.icebergLayer];
+      const labelEl = document.getElementById('stratum-label');
+      const titleEl = document.getElementById('stratum-title');
+      const textEl = document.getElementById('stratum-text');
+      const reframeEl = document.getElementById('stratum-reframe');
+
+      if (labelEl) labelEl.textContent = info.label;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+      if (reframeEl) reframeEl.textContent = info.reframe;
+    }
+
+    function toggleFeeling(key) {
+      if (!FEELING_RESPONSES[key]) return;
+      const idx = appState.selectedFeelings.indexOf(key);
+      if (idx === -1) {
+        appState.selectedFeelings.push(key);
+      } else {
+        appState.selectedFeelings.splice(idx, 1);
+      }
+      renderFeelings();
+      scheduleSave();
+    }
+
+    function renderFeelings() {
+      const keys = ['useful', 'hug', 'enough', 'lonely'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById('feel-' + k);
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.selectedFeelings.indexOf(k) !== -1 ? 'true' : 'false');
+        }
+      });
+
+      const feedbackEl = document.getElementById('feeling-feedback');
+      if (!feedbackEl) return;
+
+      if (appState.selectedFeelings.length === 0) {
+        feedbackEl.textContent = `選取上方任何一種感受，看看這座冰山想對妳說的話。`;
+      } else {
+        const latestKey = appState.selectedFeelings[appState.selectedFeelings.length - 1];
+        feedbackEl.textContent = FEELING_RESPONSES[latestKey];
+      }
+    }
+
+    function toggleStamp(index) {
+      if (index < 0 || index >= appState.releasedStamps.length) return;
+      appState.releasedStamps[index] = !appState.releasedStamps[index];
+      renderStamps();
+      scheduleSave();
+    }
+
+    function renderStamps() {
+      let count = 0;
+      for (let i = 0; i < 4; i++) {
+        const released = Boolean(appState.releasedStamps[i]);
+        if (released) count++;
+        const btn = document.getElementById('stamp-btn-' + i);
+        const ans = document.getElementById('stamp-ans-' + i);
+        if (btn) {
+          btn.setAttribute('aria-expanded', released ? 'true' : 'false');
+          btn.textContent = released ? `已放下（收合）` : `卸下這張印章`;
+          btn.setAttribute('aria-pressed', released ? 'true' : 'false');
+        }
+        if (ans) {
+          if (released) {
+            ans.classList.remove('hidden');
+          } else {
+            ans.classList.add('hidden');
+          }
+        }
+      }
+      const summaryEl = document.getElementById('existential-summary');
+      if (summaryEl) {
+        if (count === 4) {
+          summaryEl.textContent = `已放下 4 / 4 張外在條件印章——妳就在這裡，就在此刻。妳的存在，本身就有意義。`;
+        } else {
+          summaryEl.textContent = `已放下 ${count} / 4 張外在條件印章`;
+        }
+      }
+    }
+
+    function selectCompanion(key) {
+      if (!COMPANION_DATA[key]) return;
+      appState.selectedCompanion = key;
+      renderCompanion();
+      scheduleSave();
+    }
+
+    function renderCompanion() {
+      const keys = ['human', 'cat', 'dog', 'plant'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById('comp-btn-' + k);
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.selectedCompanion === k ? 'true' : 'false');
+        }
+      });
+
+      const data = COMPANION_DATA[appState.selectedCompanion];
+      const titleEl = document.getElementById('comp-title');
+      const textEl = document.getElementById('comp-text');
+      const ruleEl = document.getElementById('comp-rule');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+      if (ruleEl) ruleEl.textContent = data.rule;
+    }
+
+    function toggleCareAction(key) {
+      if (!CARE_LABELS[key]) return;
+      const idx = appState.chosenCareActions.indexOf(key);
+      if (idx === -1) {
+        appState.chosenCareActions.push(key);
+      } else {
+        appState.chosenCareActions.splice(idx, 1);
+      }
+      renderCareAndNote();
+      scheduleSave();
+    }
+
+    function handleNoteInput(val) {
+      appState.personalNote = val;
+      scheduleSave();
+    }
+
+    function renderCareAndNote() {
+      Object.keys(CARE_LABELS).forEach(function(k) {
+        const btn = document.getElementById('care-' + k);
+        if (btn) {
+          btn.setAttribute('aria-pressed', appState.chosenCareActions.indexOf(k) !== -1 ? 'true' : 'false');
+        }
+      });
+      const textarea = document.getElementById('personal-note');
+      if (textarea && textarea.value !== appState.personalNote) {
+        textarea.value = appState.personalNote;
+      }
+    }
+
+    function handleResetNotes(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊以確認清空`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清空我的紀錄`;
+      appState.selectedFeelings = [];
+      appState.releasedStamps = [false, false, false, false];
+      appState.chosenCareActions = [];
+      appState.personalNote = ``;
+      renderAll();
+      saveAppState();
+      const statusEl = document.getElementById('save-status');
+      if (statusEl) statusEl.textContent = `已清空本頁紀錄，隨時可以重新開始。`;
+    }
+
+    function downloadKeepsake() {
+      const actionsText = appState.chosenCareActions.length > 0
+        ? appState.chosenCareActions.map(function(k) { return `・${CARE_LABELS[k]}`; }).join('\n')
+        : `・（尚未點選特定項目，先允許自己好好休息）`;
+
+      const noteText = appState.personalNote.trim().length > 0
+        ? appState.personalNote.trim()
+        : `（今天還沒有寫下字句也沒有關係，妳已經做得很好了。）`;
+
+      const content = [
+        `寫給努力了很久、卻忘了疼惜自己的自己——溫柔備忘錄`,
+        `====================================================`,
+        ``,
+        `親愛的自己：`,
+        `有些離別，需要的不是等待對方回頭，而是慢慢把自己接回來。`,
+        `妳不是因為被愛，才值得存在；而是因為妳本來就值得被愛，所以可以自由地選擇如何去愛。`,
+        ``,
+        `【今天想先送給自己的溫柔照顧】`,
+        actionsText,
+        ``,
+        `【如果不再需要向任何人證明價值，我給自己的話】`,
+        noteText,
+        ``,
+        `Keep smiling when you can.`,
+        `Keep shining in your own way.`,
+        `And remember: You are already enough.`,
+        ``,
+        `——取材自 槑喆醫師〈妳不必拼命成為別人的全世界，才有資格好好活著〉`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'letter-to-myself.txt'
+        });
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) statusEl.textContent = `已為妳下載這份溫柔書籤。`;
+      } else {
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) statusEl.textContent = `目前預覽環境未啟用檔案下載，妳的筆記仍已保存在此頁。`;
+      }
+    }
+
+    function scheduleSave() {
+      const statusEl = document.getElementById('save-status');
+      if (statusEl) statusEl.textContent = `正在保存妳的閱讀與書寫紀錄…`;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        saveAppState();
+      }, 280);
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            lensMode: appState.lensMode,
+            icebergLayer: appState.icebergLayer,
+            selectedFeelings: appState.selectedFeelings,
+            releasedStamps: appState.releasedStamps,
+            selectedCompanion: appState.selectedCompanion,
+            chosenCareActions: appState.chosenCareActions,
+            personalNote: appState.personalNote
+          });
+        }
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) statusEl.textContent = `已安心保存於本頁筆記。`;
+      } catch (err) {
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) statusEl.textContent = `無法連接筆記保存服務，請稍後再試。`;
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.lensMode && LENS_DATA[saved.lensMode]) appState.lensMode = saved.lensMode;
+      if (saved.icebergLayer && ICEBERG_DATA[saved.icebergLayer]) appState.icebergLayer = saved.icebergLayer;
+      if (Array.isArray(saved.selectedFeelings)) appState.selectedFeelings = saved.selectedFeelings;
+      if (Array.isArray(saved.releasedStamps) && saved.releasedStamps.length === 4) {
+        appState.releasedStamps = saved.releasedStamps;
+      }
+      if (saved.selectedCompanion && COMPANION_DATA[saved.selectedCompanion]) {
+        appState.selectedCompanion = saved.selectedCompanion;
+      }
+      if (Array.isArray(saved.chosenCareActions)) appState.chosenCareActions = saved.chosenCareActions;
+      if (typeof saved.personalNote === 'string') appState.personalNote = saved.personalNote;
+    }
+
+    function renderAll() {
+      renderLens();
+      renderIceberg();
+      renderFeelings();
+      renderStamps();
+      renderCompanion();
+      renderCareAndNote();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreState(saved);
+            const statusEl = document.getElementById('save-status');
+            if (statusEl) statusEl.textContent = `已載入妳上次停留的溫柔紀錄。`;
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults if state retrieval fails
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
