@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>別等退休才曬太陽！國體大研究生都該懂的「運動與恢復」科學真相</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta palette) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --secondary-border: #c4b29e;
+      --tertiary-border: #b5d6c9;
+      --error-border: #dfb3b3;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead6;
+      --on-secondary-container: #634312;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #f9e6e6;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --data-band-emerald: rgba(29, 99, 86, 0.12);
+      --data-band-error: rgba(184, 41, 41, 0.09);
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-display-latin: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0;
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+      padding-inline: 0.06em;
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad arch metric cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-num {
+      font-family: var(--font-display-latin);
+      font-weight: 600;
+      font-size: 2.25rem;
+      line-height: 1.05;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .arch-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Section framing */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Act I: Parable + Interactive Mindsets */
+    .parable-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .story-quote-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .dialogue-line {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-right: var(--space-xs);
+    }
+    .speaker-rich {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .speaker-fisher {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .punchline-box {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+      line-height: 1.45;
+    }
+
+    /* Mindset Explorer */
+    .mindset-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background: var(--surface-container);
+    }
+    .btn-pill:active {
+      transform: scale(0.98);
+    }
+    .btn-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-pill.is-emerald-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .chain-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chain-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .chain-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .chain-step-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+    .chain-step-btn.is-selected-emerald {
+      background: var(--tertiary-container);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+    .chain-step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .chain-step-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .chain-detail-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chain-detail-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .chain-detail-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Act II: Supercompensation Simulator */
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .chart-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+    .controls-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .preset-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .field-value {
+      font-family: var(--font-display-latin);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .range-input {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: var(--space-xs) 0;
+    }
+    .sim-status-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sim-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+    }
+    .sim-mini-stat {
+      display: grid;
+      gap: 2px;
+    }
+    .sim-mini-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .sim-mini-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Act III: Autonomic Switchboard & Vitamin D */
+    .physio-container {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .physio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .physio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .physio-svg-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+    }
+    .physio-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .physio-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .physio-card.is-calm {
+      border-top: 3px solid var(--tertiary);
+    }
+    .physio-card.is-stress {
+      border-top: 3px solid var(--primary);
+    }
+    .physio-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .physio-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .physio-card-body {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Act IV: SDT Motivation Spectrum */
+    .sdt-spectrum {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .sdt-node {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .sdt-node:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .sdt-node.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .sdt-node.is-selected-emerald {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .sdt-step-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .sdt-step-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .sdt-detail-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .sdt-col {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .sdt-col-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .sdt-col-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Act V: 15-Minute Trackside Timer */
+    .timer-band {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      box-shadow: var(--soft-shadow);
+    }
+    .timer-dial-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      display: grid;
+      justify-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .timer-ring-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      display: grid;
+      place-items: center;
+    }
+    .timer-readout {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .timer-clock {
+      font-family: var(--font-display-latin);
+      font-weight: 700;
+      font-size: 2.65rem;
+      line-height: 1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-sublabel {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 700;
+      margin-top: var(--space-xs);
+    }
+    .timer-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .checklist-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      font-size: 0.95rem;
+    }
+    .check-item-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .parable-layout,
+      .simulator-grid,
+      .physio-grid,
+      .timer-band {
+        grid-template-columns: 1fr;
+      }
+      .sdt-spectrum {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .section-band,
+      .physio-container,
+      .timer-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .sdt-spectrum {
+        grid-template-columns: 1fr;
+      }
+      .sim-metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero reveal is-visible">
+      <div class="hero-top-meta">
+        <p class="kicker">國體大運動科學筆記 · 訓練週期化與運動心理學</p>
+        <span class="badge-emerald">
+          <i data-lucide="sun" aria-hidden="true" style="width:14px;height:14px;"></i>
+          主動恢復 · 運動科學實證
+        </span>
+      </div>
+
+      <h1 class="title">別等退休才<em>曬太陽</em>：從漁夫智慧看「運動與恢復」的科學真相</h1>
+
+      <p class="hero-lede">
+        在研究室趕論文、在訓練場流汗之餘，我們總在追求「更快、更高、更強」。但當訓練量無限堆疊卻忘了喘口氣，表現反而可能開始倒退。重讀經典的「漁夫與富翁」故事，你會發現那位躺在沙灘上曬太陽的漁夫，其實是一位深諳訓練週期化與恢復科學的大師。
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ 運動科學三大核心維度 ◆</div>
+
+      <div class="arch-grid">
+        <a class="arch-card" href="#act-ots">
+          <span class="arch-label">DIMENSION 01 · 訓練生理學</span>
+          <span class="arch-num">OTS</span>
+          <h2 class="arch-title">過度訓練與邊際遞減</h2>
+          <p class="arch-caption">皮質醇居高不下 · 表現反降</p>
+        </a>
+
+        <a class="arch-card is-featured" href="#act-recovery">
+          <span class="arch-label">DIMENSION 02 · 主動恢復</span>
+          <span class="arch-num">15<small style="font-size:0.55em;"> min</small></span>
+          <h2 class="arch-title">超補償與副交感啟動</h2>
+          <p class="arch-caption">組織修復 · 日照合成維生素 D</p>
+        </a>
+
+        <a class="arch-card" href="#act-sdt">
+          <span class="arch-label">DIMENSION 03 · 運動心理學</span>
+          <span class="arch-num">SDT</span>
+          <h2 class="arch-title">內在動機與抗倦怠</h2>
+          <p class="arch-caption">自我決定理論 · 自主與專注</p>
+        </a>
+      </div>
+    </header>
+
+    <!-- ACT I: PARABLE & MINDSET COMPARISON -->
+    <section class="narrative-section reveal" id="act-parable" aria-labelledby="heading-parable">
+      <div class="section-header">
+        <p class="kicker">ACT I · 故事現場與思維對照</p>
+        <h2 class="section-title" id="heading-parable">富翁追求的終點，正是漁夫<em>此刻的起點</em></h2>
+        <p class="prose">
+          有一天，事業有成的富翁去海邊度假，看見一位漁夫正躺在沙灘椅上，戴著墨鏡、吹著海風，一臉愜意地曬著太陽。兩人的一段對話，精準劃開了「無止盡消耗」與「智慧恢復」的界線。
+        </p>
+      </div>
+
+      <div class="parable-layout">
+        <div class="story-quote-card">
+          <p class="dialogue-line">
+            <span class="dialogue-speaker speaker-rich">富翁</span>
+            「年輕人，現在天氣這麼好，你怎麼不多出海捕幾條魚呢？」
+          </p>
+          <p class="dialogue-line">
+            <span class="dialogue-speaker speaker-fisher">漁夫</span>
+            「為什麼要捕更多魚？」
+          </p>
+          <p class="dialogue-line">
+            <span class="dialogue-speaker speaker-rich">富翁</span>
+            「多捕魚，你就能賺更多錢啊！」
+          </p>
+          <p class="dialogue-line">
+            <span class="dialogue-speaker speaker-fisher">漁夫</span>
+            「那我賺更多錢要幹嘛？」
+          </p>
+          <p class="dialogue-line">
+            <span class="dialogue-speaker speaker-rich">富翁</span>
+            「等你賺夠了錢，就可以像我一樣，買艘遊艇環遊世界，然後每天在沙灘上悠閒地曬太陽！」
+          </p>
+          <div class="punchline-box">
+            漁夫嘴角微微上揚，指了指頭頂的太陽說：「大哥，你看看我現在正在做什麼？我已經在曬太陽了啊！」
+          </div>
+        </div>
+
+        <div class="mindset-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <span class="kicker" style="color:var(--secondary);">點擊切換與探索：兩種思維在國體大日常的對應</span>
+          </div>
+
+          <div class="segmented-row" role="group" aria-label="切換富翁或漁夫思維模式">
+            <button type="button" class="btn-pill is-active" id="btn-mode-rich" onclick="setMindsetMode('rich')">
+              <i data-lucide="trending-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+              富翁思維：線性加量
+            </button>
+            <button type="button" class="btn-pill" id="btn-mode-fisher" onclick="setMindsetMode('fisher')">
+              <i data-lucide="sun" aria-hidden="true" style="width:16px;height:16px;"></i>
+              漁夫思維：週期恢復
+            </button>
+          </div>
+
+          <div class="chain-steps" id="mindset-steps"></div>
+
+          <div class="chain-detail-box" id="mindset-detail" aria-live="polite">
+            <span class="chain-detail-label" id="mindset-detail-label">運動科學解讀</span>
+            <p class="chain-detail-text" id="mindset-detail-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: OVERTRAINING & SUPERCOMPENSATION SIMULATOR -->
+    <section class="narrative-section section-band reveal" id="act-ots" aria-labelledby="heading-ots">
+      <div class="section-header">
+        <p class="kicker">ACT II · 訓練週期化與邊際效益遞減</p>
+        <h2 class="section-title" id="heading-ots">練越多不等於表現越好：超過恢復上限，身體會啟動<em>過度訓練警訊</em></h2>
+        <p class="prose">
+          富翁思維就像是無止盡地堆疊訓練量（Volume），以為「練越多、表現越好」。但在運動生理學中，當訓練與學業負荷超過身體的恢復能力，就會引發<strong>過度訓練症候群（Overtraining Syndrome, OTS）</strong>——導致皮質醇（Cortisol）長期居高不下、免疫功能下降，運動表現不升反降。漁夫捕夠了魚就休息，完美避開了過度消耗的陷阱。
+        </p>
+      </div>
+
+      <div class="simulator-grid">
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">訓練負荷與恢復對「超補償曲線」的影響</h3>
+              <p class="chart-sub">概念生理模型示意（縱軸：相對體能與恢復準備度 %；橫軸：訓練後時間進程）</p>
+            </div>
+            <span class="badge-emerald" id="sim-zone-badge">最佳超補償區</span>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <canvas id="supercomp-chart" aria-label="訓練超補償與過度訓練概念生理曲線圖"></canvas>
+          </div>
+
+          <p class="chart-sub">
+            註：本圖依據訓練週期化與一般適應症候群（Supercompensation）概念建構，用以視覺化「負荷－恢復」失衡時皮質醇上升與表現衰退之機制，非個人臨床檢測數值。
+          </p>
+        </div>
+
+        <div class="controls-panel">
+          <div style="display:grid;gap:var(--space-md);">
+            <div class="preset-group">
+              <span class="kicker" style="color:var(--secondary);">快速載入情境預設</span>
+              <div class="segmented-row">
+                <button type="button" class="btn-pill" id="preset-fisher" onclick="applySimPreset('fisher')">聰明漁夫（超補償）</button>
+                <button type="button" class="btn-pill" id="preset-rich" onclick="applySimPreset('rich')">富翁模式（過度訓練）</button>
+                <button type="button" class="btn-pill" id="preset-under" onclick="applySimPreset('under')">刺激不足</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="slider-load">
+                <span>單週訓練／論文負荷量（Volume）</span>
+                <span class="field-value" id="val-load">72%</span>
+              </label>
+              <input class="range-input" type="range" id="slider-load" min="20" max="100" value="72" oninput="onLoadSliderInput(this.value)">
+            </div>
+
+            <div>
+              <label class="field-label" for="slider-recovery">
+                <span>主動恢復與日照充足度（Recovery）</span>
+                <span class="field-value" id="val-recovery" style="color:var(--tertiary);">78%</span>
+              </label>
+              <input class="range-input" type="range" id="slider-recovery" min="15" max="100" value="78" oninput="onRecoverySliderInput(this.value)">
+            </div>
+          </div>
+
+          <div class="sim-status-box" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <strong id="sim-headline" style="font-size:1rem;color:var(--on-surface);">生理狀態：進入超補償高峰</strong>
+            </div>
+            <p id="sim-desc" style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);line-height:1.6;"></p>
+            <div class="sim-metrics-row">
+              <div class="sim-mini-stat">
+                <span class="sim-mini-label">皮質醇 Cortisol</span>
+                <span class="sim-mini-val" id="metric-cortisol">回落平衡</span>
+              </div>
+              <div class="sim-mini-stat">
+                <span class="sim-mini-label">免疫功能</span>
+                <span class="sim-mini-val" id="metric-immunity">穩定防禦</span>
+              </div>
+              <div class="sim-mini-stat">
+                <span class="sim-mini-label">下週期表現</span>
+                <span class="sim-mini-val" id="metric-perf">+6% 超補償</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: PARASYMPATHETIC ACTIVATION & VITAMIN D -->
+    <section class="narrative-section reveal" id="act-recovery" aria-labelledby="heading-recovery">
+      <div class="section-header">
+        <p class="kicker">ACT III · 主動恢復與副交感神經啟動</p>
+        <h2 class="section-title" id="heading-recovery">真正的進步發生在<em>恢復期</em>：日光與副交感神經的雙重修復</h2>
+        <p class="prose">
+          真正的適應與進步不是發生在訓練當下，而是在恢復期的超補償。漁夫躺在沙灘上曬太陽，能有效抑制交感神經的過度興奮，啟動<strong>副交感神經系統（Parasympathetic Nervous System）</strong>，促進組織修復與能量儲存。此外，適度日照能合成<strong>維生素 D</strong>，這對骨骼健康、肌肉收縮功能與荷爾蒙平衡（如睪固酮水平）都有顯著的科學實證支持。
+        </p>
+      </div>
+
+      <div class="physio-container">
+        <div class="physio-top">
+          <div>
+            <span class="kicker" style="color:var(--secondary);">互動生理切換：比較兩種生活節奏的體內訊號</span>
+            <h3 style="margin:4px 0 0;font-family:var(--font-headline);font-size:var(--subhead-size);" id="physio-mode-heading">目前檢視：沙灘／操場日照（副交感主導）</h3>
+          </div>
+          <div class="segmented-row" role="group" aria-label="切換交感或副交感神經狀態">
+            <button type="button" class="btn-pill is-emerald-active" id="btn-physio-calm" onclick="setPhysioState('calm')">
+              <i data-lucide="sun" aria-hidden="true" style="width:16px;height:16px;"></i>
+              主動恢復：日照＋副交感啟動
+            </button>
+            <button type="button" class="btn-pill" id="btn-physio-stress" onclick="setPhysioState('stress')">
+              <i data-lucide="zap" aria-hidden="true" style="width:16px;height:16px;"></i>
+              高壓趕工：交感神經持續亢奮
+            </button>
+          </div>
+        </div>
+
+        <div class="physio-grid">
+          <div class="physio-svg-card">
+            <svg id="physio-svg" viewBox="0 0 260 220" width="240" height="200" aria-hidden="true">
+              <defs>
+                <linearGradient id="sunHalo" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--primary-container)" />
+                  <stop offset="100%" stop-color="var(--tertiary-container)" />
+                </linearGradient>
+              </defs>
+              <circle id="svg-bg-orb" cx="130" cy="108" r="84" fill="url(#sunHalo)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <!-- Sun rays (visible in calm mode) -->
+              <g id="svg-sun-rays" stroke="var(--data-3)" stroke-width="2.5" stroke-linecap="round">
+                <line x1="130" y1="14" x2="130" y2="30" />
+                <line x1="130" y1="186" x2="130" y2="202" />
+                <line x1="36" y1="108" x2="52" y2="108" />
+                <line x1="208" y1="108" x2="224" y2="108" />
+                <line x1="63" y1="41" x2="75" y2="53" />
+                <line x1="185" y1="163" x2="197" y2="175" />
+                <line x1="197" y1="41" x2="185" y2="53" />
+                <line x1="75" y1="163" x2="63" y2="175" />
+              </g>
+              <!-- Autonomic wave path -->
+              <path id="svg-wave-path" d="M 48 112 Q 74 84, 100 112 T 152 112 T 212 112" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Central node -->
+              <circle id="svg-core-dot" cx="130" cy="112" r="14" fill="var(--tertiary)" stroke="var(--background)" stroke-width="3" />
+              <!-- Bottom tag -->
+              <rect x="64" y="156" width="132" height="28" rx="14" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text id="svg-pill-text" x="130" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tertiary)">副交感優勢 · 修復進行中</text>
+            </svg>
+            <p style="margin:0;font-size:0.875rem;color:var(--on-surface-variant);" id="physio-svg-caption">
+              適度日照與放鬆呼吸讓自律神經從「戰或逃」切換回「休息與消化」。
+            </p>
+          </div>
+
+          <div class="physio-cards" id="physio-cards" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: SELF-DETERMINATION THEORY (SDT) -->
+    <section class="narrative-section reveal" id="act-sdt" aria-labelledby="heading-sdt">
+      <div class="section-header">
+        <p class="kicker">ACT IV · 運動心理學與自我決定理論（SDT）</p>
+        <h2 class="section-title" id="heading-sdt">追逐遊艇帶來倦怠，享受自主與當下才能維持<em>長期專注</em></h2>
+        <p class="prose">
+          根據<strong>自我決定理論（Self-Determination Theory, SDT）</strong>，富翁追求的是金錢、遊艇等<strong>外在獎賞（Extrinsic Motivation）</strong>，這往往伴隨高度焦慮與倦怠（Burnout）；而漁夫享受的是當下的生活品質與<strong>自主性（Autonomy）</strong>，屬於高品質的<strong>內在動機（Intrinsic Motivation）</strong>，更能維持長期的身心健康與專注力。點擊下方動機光譜的任一階段，查看它如何體現在研究與訓練日常中。
+        </p>
+      </div>
+
+      <div class="sdt-spectrum" role="tablist" aria-label="自我決定理論動機光譜">
+        <button type="button" class="sdt-node" role="tab" aria-selected="false" id="sdt-tab-0" onclick="selectSDTStage(0)">
+          <span class="sdt-step-kicker">外在調節 · 富翁陷阱</span>
+          <span class="sdt-step-name">外在獎賞驅動</span>
+        </button>
+        <button type="button" class="sdt-node" role="tab" aria-selected="false" id="sdt-tab-1" onclick="selectSDTStage(1)">
+          <span class="sdt-step-kicker">內攝調節 · 壓力焦慮</span>
+          <span class="sdt-step-name">罪惡感與比較心</span>
+        </button>
+        <button type="button" class="sdt-node" role="tab" aria-selected="false" id="sdt-tab-2" onclick="selectSDTStage(2)">
+          <span class="sdt-step-kicker">認同調節 · 目標連結</span>
+          <span class="sdt-step-name">理解訓練與研究意義</span>
+        </button>
+        <button type="button" class="sdt-node is-selected-emerald" role="tab" aria-selected="true" id="sdt-tab-3" onclick="selectSDTStage(3)">
+          <span class="sdt-step-kicker">內在動機 · 漁夫境界</span>
+          <span class="sdt-step-name">自主投入與當下享受</span>
+        </button>
+      </div>
+
+      <div class="sdt-detail-panel" id="sdt-detail" aria-live="polite">
+        <div class="sdt-col">
+          <span class="sdt-col-label">在訓練場與比賽中</span>
+          <p class="sdt-col-text" id="sdt-sport-text"></p>
+        </div>
+        <div class="sdt-col">
+          <span class="sdt-col-label">在研究室與論文裡</span>
+          <p class="sdt-col-text" id="sdt-grad-text"></p>
+        </div>
+        <div class="sdt-col">
+          <span class="sdt-col-label">身心與長期表現預測</span>
+          <p class="sdt-col-text" id="sdt-outcome-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: CALL TO ACTION & 15-MINUTE TRACKSIDE TIMER -->
+    <section class="narrative-section reveal" id="act-timer" aria-labelledby="heading-timer">
+      <div class="section-header">
+        <p class="kicker">ACT V · 給正在努力的你</p>
+        <h2 class="section-title" id="heading-timer">今天下課後，給自己 <em>15 分鐘</em> 去操場邊曬曬太陽吧</h2>
+        <p class="prose">
+          無論是寫論文、做實驗，還是備戰賽場，設定遠大的目標固然重要，但別忘了偶爾當個「聰明的漁夫」。適時按下暫停鍵、享受當下的陽光與恢復，你的大腦與身體才能走得更遠。
+        </p>
+      </div>
+
+      <div class="timer-band">
+        <div class="timer-dial-card">
+          <div class="segmented-row" role="group" aria-label="選擇恢復計時長度">
+            <button type="button" class="btn-pill" id="timer-pre-5" onclick="setTimerMinutes(5)">5 分鐘呼吸</button>
+            <button type="button" class="btn-pill is-active" id="timer-pre-15" onclick="setTimerMinutes(15)">15 分鐘日照</button>
+            <button type="button" class="btn-pill" id="timer-pre-20" onclick="setTimerMinutes(20)">20 分鐘修復</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--outline-variant)" stroke-width="6" />
+              <circle id="timer-progress-circle" cx="60" cy="60" r="52" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" />
+            </svg>
+            <div class="timer-readout">
+              <div class="timer-clock" id="timer-display">15:00</div>
+              <div class="timer-sublabel" id="timer-status-text">準備啟動副交感修復</div>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button type="button" class="btn-primary" id="timer-toggle-btn" onclick="toggleTimer()">
+              <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+              開始曬太陽恢復
+            </button>
+            <button type="button" class="btn-pill" onclick="resetTimer()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+              重設
+            </button>
+          </div>
+        </div>
+
+        <div class="checklist-panel">
+          <div>
+            <span class="kicker" style="color:var(--on-primary-container);">操場邊的 15 分鐘恢復儀式</span>
+            <h3 style="margin:4px 0 0;font-family:var(--font-headline);font-size:var(--subhead-size);color:var(--on-surface);">如何讓這 15 分鐘真正發揮科學效益？</h3>
+          </div>
+
+          <label class="check-item">
+            <input type="checkbox" id="chk-1" onchange="updateChecklistProgress()">
+            <span>
+              <span class="check-item-title">1. 暫時離開論文螢幕與計時器</span>
+              <span class="check-item-desc">減少視覺認知負荷，中斷持續的交感神經警覺訊號。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" id="chk-2" onchange="updateChecklistProgress()">
+            <span>
+              <span class="check-item-title">2. 讓雙臂或臉部接觸自然日光（適度不過曝）</span>
+              <span class="check-item-desc">促進內源性維生素 D 合成，支持骨骼強度、肌力收縮與荷爾蒙平衡。</span>
+            </span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" id="chk-3" onchange="updateChecklistProgress()">
+            <span>
+              <span class="check-item-title">3. 放慢吐氣節奏，感受當下的自主性</span>
+              <span class="check-item-desc">強化迷走神經張力與副交感活化，把「等待退休」變成「現在就享受恢復」。</span>
+            </span>
+          </label>
+
+          <div id="checklist-feedback" style="font-size:0.9rem;font-weight:700;color:var(--tertiary);" aria-live="polite">
+            勾選上方項目，為自己完成一次聰明的漁夫式恢復。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="source-footer">
+      <div>
+        <strong>資料來源與理論基礎說明：</strong>
+        本互動敘事內容改寫整理自《別等退休才曬太陽！國體大研究生都該懂的「運動與恢復」科學真相》筆記，核心科學框架涵蓋訓練週期化（Periodization）、超補償理論（Supercompensation）、過度訓練症候群（OTS）、副交感神經與維生素 D 生理機制，以及自我決定理論（Self-Determination Theory, SDT）。頁面中之數值曲線為教學概念模型，用以說明生理趨勢與理論關係。
+      </div>
+      <div class="tag-cloud" aria-label="主題關鍵字">
+        <span class="tag-chip">#國立臺灣體育運動大學</span>
+        <span class="tag-chip">#國體大</span>
+        <span class="tag-chip">#NTSU</span>
+        <span class="tag-chip">#運動科學</span>
+        <span class="tag-chip">#運動生理學</span>
+        <span class="tag-chip">#運動心理學</span>
+        <span class="tag-chip">#訓練週期化</span>
+        <span class="tag-chip">#過度訓練</span>
+        <span class="tag-chip">#超補償</span>
+        <span class="tag-chip">#運動恢復</span>
+        <span class="tag-chip">#副交感神經</span>
+        <span class="tag-chip">#皮質醇</span>
+        <span class="tag-chip">#維生素D</span>
+        <span class="tag-chip">#自我決定理論</span>
+        <span class="tag-chip">#科學化訓練</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       1. MINDSET COMPARISON DATA & INTERACTION (ACT I)
+       ========================================================== */
+    const MINDSET_DATA = {
+      rich: [
+        {
+          title: `1. 多捕魚（無止盡堆疊訓練／研究量）`,
+          tag: `負荷持續累積`,
+          detail: `對應國體大日常：以為「練越多、熬越夜寫論文就一定越強」。忽略單次刺激的邊際效益遞減，不斷追加訓練組數與實驗工時。`
+        },
+        {
+          title: `2. 賺更多錢（追求外在分數與獎盃）`,
+          tag: `外在動機主導`,
+          detail: `對應自我決定理論（SDT）：將自我價值完全綁定在名次、發表數量與他人掌聲上，交感神經長期處於高張狀態。`
+        },
+        {
+          title: `3. 買遊艇環遊世界（無限延遲滿足）`,
+          tag: `恢復總在「以後」`,
+          detail: `總是告訴自己「等這場大專盃比完」、「等口試通過再好好休息」，把身體需要的修復不斷延後。`
+        },
+        {
+          title: `4. 終於退休曬太陽（卻已進入過度消耗）`,
+          tag: `OTS 與倦怠風險`,
+          detail: `生理警訊：長期忽略恢復往往等不到理想終點，反而先觸發過度訓練症候群（OTS），皮質醇居高不下、免疫力下降且表現衰退。`
+        }
+      ],
+      fisher: [
+        {
+          title: `1. 捕夠今日所需（精準有效的訓練刺激）`,
+          tag: `科學週期化`,
+          detail: `對應國體大日常：在訓練場與研究室投入高品質專注，達到目標刺激量即收手，不為做而做，避開垃圾訓練量。`
+        },
+        {
+          title: `2. 沙灘躺平曬太陽（主動啟動恢復期）`,
+          tag: `副交感＋維生素D`,
+          detail: `主動抑制交感神經亢奮、啟動副交感神經修復組織與儲存肝醣，並藉日照合成維生素 D，維護骨骼、肌力與荷爾蒙平衡。`
+        },
+        {
+          title: `3. 享受當下的海風（高品質內在動機）`,
+          tag: `SDT 自主感`,
+          detail: `不需等待遙遠的外在獎賞才允許自己快樂；擁有生活與訓練的自主性，大幅降低心理倦怠（Burnout）。`
+        },
+        {
+          title: `4. 明日穩定出海（迎接超補償高峰）`,
+          tag: `可持續的強大`,
+          detail: `因為恢復期完整，身體完成超補償（Supercompensation），無論競技表現或論文研究都能走得更穩、更遠。`
+        }
+      ]
+    };
+
+    let currentMindsetMode = 'rich';
+    let currentMindsetStep = 0;
+
+    function setMindsetMode(mode) {
+      currentMindsetMode = mode;
+      currentMindsetStep = 0;
+      const btnRich = document.getElementById('btn-mode-rich');
+      const btnFisher = document.getElementById('btn-mode-fisher');
+      if (btnRich && btnFisher) {
+        if (mode === 'rich') {
+          btnRich.className = 'btn-pill is-active';
+          btnFisher.className = 'btn-pill';
+        } else {
+          btnRich.className = 'btn-pill';
+          btnFisher.className = 'btn-pill is-emerald-active';
+        }
+      }
+      renderMindsetSteps();
+    }
+
+    function selectMindsetStep(idx) {
+      currentMindsetStep = idx;
+      renderMindsetSteps();
+    }
+
+    function renderMindsetSteps() {
+      const container = document.getElementById('mindset-steps');
+      const detailLabel = document.getElementById('mindset-detail-label');
+      const detailText = document.getElementById('mindset-detail-text');
+      if (!container || !detailLabel || !detailText) return;
+
+      const list = MINDSET_DATA[currentMindsetMode];
+      container.innerHTML = '';
+
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'chain-step-btn';
+        if (i === currentMindsetStep) {
+          cls += currentMindsetMode === 'rich' ? ' is-selected' : ' is-selected-emerald';
+        }
+        btn.className = cls;
+        btn.setAttribute('onclick', `selectMindsetStep(${i})`);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'chain-step-title';
+        titleSpan.textContent = item.title;
+
+        const tagSpan = document.createElement('span');
+        tagSpan.className = 'chain-step-tag';
+        tagSpan.textContent = item.tag;
+
+        btn.appendChild(titleSpan);
+        btn.appendChild(tagSpan);
+        container.appendChild(btn);
+      }
+
+      const activeItem = list[currentMindsetStep];
+      if (activeItem) {
+        detailLabel.textContent = currentMindsetMode === 'rich'
+          ? `富翁陷阱解讀 · ${activeItem.tag}`
+          : `漁夫科學智慧 · ${activeItem.tag}`;
+        detailText.textContent = activeItem.detail;
+      }
+    }
+
+    /* ==========================================================
+       2. SUPERCOMPENSATION & OTS SIMULATOR (ACT II)
+       ========================================================== */
+    let supercompChart = null;
+    let currentLoad = 72;
+    let currentRecovery = 78;
+
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeCurves(load, recovery) {
+      // Conceptual model over 8 time points: 基線, 訓練刺激, 疲勞谷底, 恢復期1, 恢復期2, 超補償高峰, 維持期, 下一週期
+      const labels = [
+        `訓練前基線`,
+        `高強度刺激`,
+        `急性疲勞期`,
+        `恢復前期`,
+        `副交感修復`,
+        `超補償窗口`,
+        `週期穩定`,
+        `下階段表現`
+      ];
+
+      const balance = recovery - load * 0.72; // positive when recovery keeps pace with load
+      const loadFactor = load / 100;
+      const recFactor = recovery / 100;
+
+      // Fatigue dip proportional to load
+      const dip = -(loadFactor * 24 + (1 - recFactor) * 8);
+      // Supercompensation rebound depends on stimulus * recovery adequacy
+      let peakGain = 0;
+      if (balance >= -4) {
+        peakGain = (loadFactor * 14) * Math.min(1.15, recFactor * 1.25);
+      } else {
+        // Overtraining / insufficient recovery drags performance below baseline
+        peakGain = balance * 0.45;
+      }
+
+      const perf = [
+        100,
+        100 - loadFactor * 12,
+        100 + dip,
+        100 + dip * 0.45 + (recFactor - 0.5) * 8,
+        100 + peakGain * 0.55,
+        100 + peakGain,
+        100 + peakGain * 0.82,
+        100 + (peakGain > 0 ? peakGain * 0.75 : peakGain * 1.1)
+      ];
+
+      // Cortisol curve: spikes on load, drops during recovery if recovery is high, stays elevated in OTS
+      const cortisolBase = 40;
+      const cortisolPeak = 45 + loadFactor * 42;
+      const cortisolTail = balance >= -4
+        ? Math.max(32, 42 - (recFactor - 0.5) * 14)
+        : Math.min(95, 58 + Math.abs(balance) * 0.7);
+
+      const cortisol = [
+        cortisolBase,
+        cortisolPeak,
+        cortisolPeak * 0.96,
+        (cortisolPeak + cortisolTail) * 0.52,
+        cortisolTail + (balance < -4 ? 8 : -2),
+        cortisolTail,
+        cortisolTail + (balance < -4 ? 4 : -1),
+        cortisolTail + (balance < -4 ? 6 : 0)
+      ];
+
+      const baseline = labels.map(() => 100);
+      return { labels, perf, cortisol, baseline, peakGain, balance };
+    }
+
+    function updateSimReadout(load, recovery, peakGain, balance) {
+      const badge = document.getElementById('sim-zone-badge');
+      const headline = document.getElementById('sim-headline');
+      const desc = document.getElementById('sim-desc');
+      const mCortisol = document.getElementById('metric-cortisol');
+      const mImmunity = document.getElementById('metric-immunity');
+      const mPerf = document.getElementById('metric-perf');
+      if (!badge || !headline || !desc || !mCortisol || !mImmunity || !mPerf) return;
+
+      if (load < 40) {
+        badge.className = 'badge-brass';
+        badge.textContent = `刺激不足區`;
+        headline.textContent = `生理狀態：訓練負荷偏低，適應幅度有限`;
+        desc.textContent = `當下的恢復空間充足，但訓練或專注刺激未達有效門檻，體能與能力曲線多維持在原基線附近徘徊。`;
+        mCortisol.textContent = `維持低檔`;
+        mImmunity.textContent = `正常穩定`;
+        mPerf.textContent = `+${Math.max(0, peakGain).toFixed(1)}% 持平`;
+      } else if (balance < -8) {
+        badge.className = 'badge-alert';
+        badge.textContent = `過度訓練警訊 (OTS)`;
+        headline.textContent = `生理狀態：陷入「富翁思維」過度消耗陷阱`;
+        desc.textContent = `訓練與論文負荷遠超恢復上限，皮質醇無法回落、副交感神經受抑制，身體來不及超補償便迎來下一波壓力，表現不升反降。`;
+        mCortisol.textContent = `長期居高`;
+        mImmunity.textContent = `防禦下降`;
+        mPerf.textContent = `${peakGain.toFixed(1)}% 衰退`;
+      } else {
+        badge.className = 'badge-emerald';
+        badge.textContent = `最佳超補償區`;
+        headline.textContent = `生理狀態：進入「聰明漁夫」超補償高峰`;
+        desc.textContent = `足夠的訓練刺激搭配充足日照與主動恢復，副交感神經啟動組織修復與能量回補，體能與專注力順利躍升至新基線。`;
+        mCortisol.textContent = `如期回落`;
+        mImmunity.textContent = `穩健修復`;
+        mPerf.textContent = `+${peakGain.toFixed(1)}% 超補償`;
+      }
+    }
+
+    function initOrUpdateChart() {
+      const canvas = document.getElementById('supercomp-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const { labels, perf, cortisol, baseline, peakGain, balance } = computeCurves(currentLoad, currentRecovery);
+      updateSimReadout(currentLoad, currentRecovery, peakGain, balance);
+
+      const cPrimary = getThemeToken('--data-1');
+      const cEmerald = getThemeToken('--data-2');
+      const cBrass = getThemeToken('--data-3');
+      const cContext = getThemeToken('--data-context');
+      const cInk = getThemeToken('--on-surface');
+      const cMuted = getThemeToken('--on-surface-variant');
+      const cGrid = getThemeToken('--outline-variant');
+
+      if (!supercompChart) {
+        const ctx = canvas.getContext('2d');
+        supercompChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `運動表現／生理準備度 (%)`,
+                data: perf,
+                borderColor: cPrimary,
+                backgroundColor: cPrimary,
+                borderWidth: 3,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.35
+              },
+              {
+                label: `皮質醇壓力負荷指數`,
+                data: cortisol,
+                borderColor: cBrass,
+                backgroundColor: cBrass,
+                borderWidth: 2,
+                borderDash: [5, 4],
+                pointRadius: 3,
+                tension: 0.35
+              },
+              {
+                label: `原始能力基線 (100%)`,
+                data: baseline,
+                borderColor: cContext,
+                borderWidth: 1.5,
+                borderDash: [2, 3],
+                pointRadius: 0,
+                tension: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: cInk,
+                  usePointStyle: true,
+                  padding: 14,
+                  font: { size: 12, weight: '600' }
+                }
+              },
+              tooltip: {
+                padding: 10,
+                cornerRadius: 8
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: cMuted, font: { size: 11 } }
+              },
+              y: {
+                min: 30,
+                max: 125,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { size: 11 },
+                  callback: function(value) { return value + '%'; }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        supercompChart.data.datasets[0].data = perf;
+        supercompChart.data.datasets[0].borderColor = balance < -8 ? cPrimary : cEmerald;
+        supercompChart.data.datasets[0].backgroundColor = balance < -8 ? cPrimary : cEmerald;
+        supercompChart.data.datasets[1].data = cortisol;
+        supercompChart.update();
+      }
+    }
+
+    function onLoadSliderInput(val) {
+      currentLoad = Number(val);
+      const lbl = document.getElementById('val-load');
+      if (lbl) lbl.textContent = `${currentLoad}%`;
+      clearPresetActive();
+      initOrUpdateChart();
+    }
+
+    function onRecoverySliderInput(val) {
+      currentRecovery = Number(val);
+      const lbl = document.getElementById('val-recovery');
+      if (lbl) lbl.textContent = `${currentRecovery}%`;
+      clearPresetActive();
+      initOrUpdateChart();
+    }
+
+    function clearPresetActive() {
+      const ids = ['preset-fisher', 'preset-rich', 'preset-under'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.className = 'btn-pill';
+      }
+    }
+
+    function applySimPreset(preset) {
+      clearPresetActive();
+      let load = 72;
+      let rec = 78;
+      if (preset === 'fisher') {
+        load = 72; rec = 82;
+        const btn = document.getElementById('preset-fisher');
+        if (btn) btn.className = 'btn-pill is-emerald-active';
+      } else if (preset === 'rich') {
+        load = 94; rec = 26;
+        const btn = document.getElementById('preset-rich');
+        if (btn) btn.className = 'btn-pill is-active';
+      } else {
+        load = 30; rec = 75;
+        const btn = document.getElementById('preset-under');
+        if (btn) btn.className = 'btn-pill is-active';
+      }
+
+      currentLoad = load;
+      currentRecovery = rec;
+      const sLoad = document.getElementById('slider-load');
+      const sRec = document.getElementById('slider-recovery');
+      const vLoad = document.getElementById('val-load');
+      const vRec = document.getElementById('val-recovery');
+      if (sLoad) sLoad.value = load;
+      if (sRec) sRec.value = rec;
+      if (vLoad) vLoad.textContent = `${load}%`;
+      if (vRec) vRec.textContent = `${rec}%`;
+      initOrUpdateChart();
+    }
+
+    /* ==========================================================
+       3. PARASYMPATHETIC & VITAMIN D SWITCHBOARD (ACT III)
+       ========================================================== */
+    const PHYSIO_STATES = {
+      calm: {
+        heading: `目前檢視：沙灘／操場日照（副交感神經主導）`,
+        pillText: `副交感優勢 · 修復進行中`,
+        caption: `適度日照與放鬆呼吸讓自律神經從「戰或逃」切換回「休息與消化」。`,
+        cards: [
+          {
+            title: `副交感神經啟動`,
+            badge: `修復模式`,
+            body: `有效抑制交感神經過度興奮，心率與血壓平緩下降，身體將資源轉向深層修復。`
+          },
+          {
+            title: `組織修復與能量儲存`,
+            badge: `超補償關鍵`,
+            body: `促進運動後的肌纖維合成修復，並加速肌肉與肝臟中的肝醣（能量）回補儲存。`
+          },
+          {
+            title: `皮質醇回落與免疫回復`,
+            badge: `壓力降載`,
+            body: `降低慢性皮質醇（Cortisol）累積風險，讓免疫系統維持正常防禦力，遠離過度訓練。`
+          },
+          {
+            title: `日照合成維生素 D`,
+            badge: `科學實證`,
+            body: `適度日照合成維生素 D，顯著支持骨骼健康、肌肉收縮功能與荷爾蒙平衡（如睪固酮水平）。`
+          }
+        ]
+      },
+      stress: {
+        heading: `目前檢視：高壓趕工／持續操練（交感神經持續亢奮）`,
+        pillText: `交感亢奮 · 消耗大於修復`,
+        caption: `長期緊盯螢幕或無休止加量訓練，使自律神經卡在備戰狀態，阻斷恢復訊號。`,
+        cards: [
+          {
+            title: `交感神經長期過度興奮`,
+            badge: `緊繃警戒`,
+            body: `即使離開訓練場，大腦仍處於趕論文與業績焦慮的「戰或逃」狀態，難以進入深層休息。`
+          },
+          {
+            title: `修復訊號受阻`,
+            badge: `能量透支`,
+            body: `合成代謝與能量儲存效率下降，微小肌纖維損傷與中樞疲勞日積月累，形成慢性疲勞。`
+          },
+          {
+            title: `皮質醇居高不下`,
+            badge: `OTS 風險`,
+            body: `皮質醇長期偏高會抑制免疫功能、干擾睡眠品質，導致競技表現與專注力雙雙下滑。`
+          },
+          {
+            title: `室內久坐與日照不足`,
+            badge: `維生素 D 缺乏`,
+            body: `整天待在研究室與室內場館容易缺乏日照，連帶影響骨骼健康、肌肉收縮效率與荷爾蒙平衡。`
+          }
+        ]
+      }
+    };
+
+    function setPhysioState(mode) {
+      const btnCalm = document.getElementById('btn-physio-calm');
+      const btnStress = document.getElementById('btn-physio-stress');
+      const heading = document.getElementById('physio-mode-heading');
+      const caption = document.getElementById('physio-svg-caption');
+      const cardsWrap = document.getElementById('physio-cards');
+      const rays = document.getElementById('svg-sun-rays');
+      const wave = document.getElementById('svg-wave-path');
+      const core = document.getElementById('svg-core-dot');
+      const pillText = document.getElementById('svg-pill-text');
+
+      const data = PHYSIO_STATES[mode];
+      if (!data || !cardsWrap) return;
+
+      if (btnCalm && btnStress) {
+        if (mode === 'calm') {
+          btnCalm.className = 'btn-pill is-emerald-active';
+          btnStress.className = 'btn-pill';
+        } else {
+          btnCalm.className = 'btn-pill';
+          btnStress.className = 'btn-pill is-active';
+        }
+      }
+
+      if (heading) heading.textContent = data.heading;
+      if (caption) caption.textContent = data.caption;
+
+      if (rays && wave && core && pillText) {
+        if (mode === 'calm') {
+          rays.style.opacity = '1';
+          wave.setAttribute('d', 'M 48 112 Q 74 84, 100 112 T 152 112 T 212 112');
+          wave.setAttribute('stroke', 'var(--tertiary)');
+          core.setAttribute('fill', 'var(--tertiary)');
+          pillText.setAttribute('fill', 'var(--tertiary)');
+        } else {
+          rays.style.opacity = '0.2';
+          wave.setAttribute('d', 'M 48 112 L 66 80 L 84 142 L 102 74 L 120 144 L 138 78 L 156 140 L 174 84 L 192 130 L 212 112');
+          wave.setAttribute('stroke', 'var(--primary)');
+          core.setAttribute('fill', 'var(--primary)');
+          pillText.setAttribute('fill', 'var(--primary)');
+        }
+        pillText.textContent = data.pillText;
+      }
+
+      cardsWrap.innerHTML = '';
+      for (let i = 0; i < data.cards.length; i++) {
+        const c = data.cards[i];
+        const card = document.createElement('article');
+        card.className = mode === 'calm' ? 'physio-card is-calm' : 'physio-card is-stress';
+
+        const head = document.createElement('div');
+        head.className = 'physio-card-head';
+
+        const h4 = document.createElement('h4');
+        h4.className = 'physio-card-title';
+        h4.textContent = c.title;
+
+        const badge = document.createElement('span');
+        badge.className = mode === 'calm' ? 'badge-emerald' : 'badge-brass';
+        badge.textContent = c.badge;
+
+        const p = document.createElement('p');
+        p.className = 'physio-card-body';
+        p.textContent = c.body;
+
+        head.appendChild(h4);
+        head.appendChild(badge);
+        card.appendChild(head);
+        card.appendChild(p);
+        cardsWrap.appendChild(card);
+      }
+    }
+
+    /* ==========================================================
+       4. SELF-DETERMINATION THEORY (SDT) SPECTRUM (ACT IV)
+       ========================================================== */
+    const SDT_STAGES = [
+      {
+        sport: `「如果不拿牌或破紀錄，這些苦就白練了。」——完全被外在獎賞（獎金、名次、遊艇思維）牽著走，訓練成了苦差事。`,
+        grad: `「只是為了拿到畢業證書與學位而硬寫論文。」——一旦遭遇退稿或實驗卡關，立刻產生逃避與強烈挫折。`,
+        outcome: `高度焦慮與倦怠（Burnout）風險最高。容易為了短期成果犧牲恢復，陷入富翁式無限延遲滿足的循環。`
+      },
+      {
+        sport: `「隊友都在加練，我不跟著練會有罪惡感。」——透過內在愧疚或與他人比較來勉強自己撐下去。`,
+        grad: `「大家都在研究室待到半夜，我先去曬太陽好像在偷懶。」——把休息視為罪惡，忽略主動恢復的科學必要性。`,
+        outcome: `心理壓力持續累積，即使身體在沙灘上也無法真正放鬆，皮質醇仍因心理焦慮而難以回落。`
+      },
+      {
+        sport: `「我知道規律課表與恢復日都能讓我的專項技術更成熟。」——認同訓練與休息背後的專業價值，能理性執行週期化。`,
+        grad: `「這篇研究能解決實務上的訓練疑問，累了就去操場曬太陽整理思緒。」——理解休息是為了走更遠，建立健康節奏。`,
+        outcome: `自主感顯著提升，能穩定配合科學化課表與適度日照恢復，大幅降低過度訓練發生機率。`
+      },
+      {
+        sport: `「單純享受身體在場上流汗與隨後吹風曬太陽的平衡感。」——漁夫式的純粹內在動機，熱愛過程本身而非只看終點。`,
+        grad: `「享受探索運動科學問題的好奇心，也坦然享受下課後的陽光。」——擁有高自主性與當下生活品質，專注且從容。`,
+        outcome: `最高品質的心理韌性與長期專注力。在運動表現與身心健康之間達成雙贏，真正實踐「聰明的漁夫」。`
+      }
+    ];
+
+    function selectSDTStage(idx) {
+      for (let i = 0; i < SDT_STAGES.length; i++) {
+        const tab = document.getElementById(`sdt-tab-${i}`);
+        if (!tab) continue;
+        tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        if (i === idx) {
+          tab.className = idx >= 2 ? 'sdt-node is-selected-emerald' : 'sdt-node is-selected';
+        } else {
+          tab.className = 'sdt-node';
+        }
+      }
+
+      const stage = SDT_STAGES[idx];
+      const sEl = document.getElementById('sdt-sport-text');
+      const gEl = document.getElementById('sdt-grad-text');
+      const oEl = document.getElementById('sdt-outcome-text');
+      if (stage && sEl && gEl && oEl) {
+        sEl.textContent = stage.sport;
+        gEl.textContent = stage.grad;
+        oEl.textContent = stage.outcome;
+      }
+    }
+
+    /* ==========================================================
+       5. 15-MINUTE TRACKSIDE SUNLIGHT TIMER (ACT V)
+       ========================================================== */
+    let timerTotalSeconds = 15 * 60;
+    let timerRemainingSeconds = 15 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // ~326.73
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timer-display');
+      const circle = document.getElementById('timer-progress-circle');
+      const status = document.getElementById('timer-status-text');
+      if (disp) disp.textContent = formatClock(timerRemainingSeconds);
+      if (circle) {
+        const progress = timerTotalSeconds > 0
+          ? (timerTotalSeconds - timerRemainingSeconds) / timerTotalSeconds
+          : 0;
+        circle.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+        circle.style.strokeDashoffset = `${RING_CIRCUMFERENCE * progress}`;
+      }
+      if (status) {
+        if (timerRemainingSeconds === 0) {
+          status.textContent = `恢復完成！身心已補充陽光與能量`;
+        } else if (isTimerRunning) {
+          status.textContent = `正在享受陽光 · 副交感修復啟動中`;
+        } else if (timerRemainingSeconds < timerTotalSeconds) {
+          status.textContent = `已暫停 · 隨時可繼續恢復`;
+        } else {
+          status.textContent = `準備啟動副交感修復`;
+        }
+      }
+    }
+
+    function setTimerMinutes(mins) {
+      stopTimerLoop();
+      timerTotalSeconds = mins * 60;
+      timerRemainingSeconds = timerTotalSeconds;
+      const presets = [5, 15, 20];
+      for (let i = 0; i < presets.length; i++) {
+        const btn = document.getElementById(`timer-pre-${presets[i]}`);
+        if (btn) btn.className = presets[i] === mins ? 'btn-pill is-active' : 'btn-pill';
+      }
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      if (toggleBtn) toggleBtn.textContent = `開始曬太陽恢復`;
+      updateTimerUI();
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isTimerRunning = false;
+    }
+
+    function toggleTimer() {
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        stopTimerLoop();
+        if (toggleBtn) toggleBtn.textContent = `繼續恢復計時`;
+        updateTimerUI();
+        return;
+      }
+
+      if (timerRemainingSeconds <= 0) {
+        timerRemainingSeconds = timerTotalSeconds;
+      }
+
+      isTimerRunning = true;
+      if (toggleBtn) toggleBtn.textContent = `暫停計時`;
+      updateTimerUI();
+
+      timerInterval = setInterval(function() {
+        if (timerRemainingSeconds > 0) {
+          timerRemainingSeconds -= 1;
+          updateTimerUI();
+        } else {
+          stopTimerLoop();
+          if (toggleBtn) toggleBtn.textContent = `再次進行 15 分鐘恢復`;
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      stopTimerLoop();
+      timerRemainingSeconds = timerTotalSeconds;
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      if (toggleBtn) toggleBtn.textContent = `開始曬太陽恢復`;
+      updateTimerUI();
+    }
+
+    function updateChecklistProgress() {
+      const c1 = document.getElementById('chk-1');
+      const c2 = document.getElementById('chk-2');
+      const c3 = document.getElementById('chk-3');
+      const fb = document.getElementById('checklist-feedback');
+      if (!c1 || !c2 || !c3 || !fb) return;
+
+      const count = (c1.checked ? 1 : 0) + (c2.checked ? 1 : 0) + (c3.checked ? 1 : 0);
+      if (count === 0) {
+        fb.textContent = `勾選上方項目，為自己完成一次聰明的漁夫式恢復。`;
+      } else if (count < 3) {
+        fb.textContent = `已完成 ${count} / 3 項恢復儀式，繼續把專注留給當下的陽光與呼吸。`;
+      } else {
+        fb.textContent = `3 / 3 全部完成！你已經像那位聰明的漁夫一樣，把握住了當下的太陽與超補償契機。`;
+      }
+    }
+
+    /* ==========================================================
+       6. SCROLL REVEAL & BOOTSTRAP
+       ========================================================== */
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+
+      renderMindsetSteps();
+      initOrUpdateChart();
+      setPhysioState('calm');
+      selectSDTStage(3);
+      updateTimerUI();
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.1 });
+
+        const targets = document.querySelectorAll('.reveal');
+        for (let i = 0; i < targets.length; i++) {
+          observer.observe(targets[i]);
+        }
+      } else {
+        const targets = document.querySelectorAll('.reveal');
+        for (let i = 0; i < targets.length; i++) {
+          targets[i].classList.add('is-visible');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
